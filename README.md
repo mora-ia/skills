@@ -1,71 +1,89 @@
 # Mora Skills
 
-Agent Skills for **Claude**, **ChatGPT / Codex**, and other Agent Skills hosts, paired with Mora MCP (`{API}/v1/mcp`).
+Agent Skills for **Claude**, **ChatGPT / Codex**, **Muse (Meta)**, and other Agent Skills hosts, paired with the Mora MCP server.
 
 Open standard: [Agent Skills](https://agentskills.io/specification).
+
+## Connection
+
+| Item | Value |
+| --- | --- |
+| MCP endpoint | `https://api.mora.mobi/v1/mcp` |
+| Port | `443` (HTTPS only) |
+| Transport | MCP Streamable HTTP |
+| Auth | OAuth 2.1 + PKCE (S256), dynamic client registration, scope `mcp` |
+| OAuth discovery | `https://api.mora.mobi/.well-known/oauth-protected-resource` |
+| Setup in the webapp | `https://app.mora.mobi/connections/claude` · `/connections/chatgpt` · `/connections/mcp` (other hosts) |
+
+Details, tool-name aliases, error codes, and permissions: [`mora-core/references/mcp.md`](skills/mora-core/references/mcp.md).
 
 ## Packs
 
 | Skill | Pack | Use when |
 | --- | --- | --- |
-| [`mora-core`](skills/mora-core/SKILL.md) | platform | MCP auth, errors, shared safety rules |
-| [`leads`](skills/leads/SKILL.md) | crm | Queue, reply, stage, summary |
-| [`properties`](skills/properties/SKILL.md) | crm | Listings and developments |
-| [`visits`](skills/visits/SKILL.md) | crm | Schedule and update visits |
-| [`meta`](skills/meta/SKILL.md) | marketing | Meta campaigns |
-| [`profile`](skills/profile/SKILL.md) | account | Org profile, permissions, AI quota |
+| [`mora-core`](skills/mora-core/SKILL.md) | platform | Connection, tool aliases, idempotency, errors, permissions, voice |
+| [`leads`](skills/leads/SKILL.md) | crm | Lead funnel, stages, create/update, interactions, replies |
+| [`properties`](skills/properties/SKILL.md) | crm | Listings, developments, photos, places, portal import |
+| [`visits`](skills/visits/SKILL.md) | crm | Schedule, reschedule, complete, cancel visits |
+| [`meta`](skills/meta/SKILL.md) | marketing | List and create (paused) Meta campaigns |
+| [`site`](skills/site/SKILL.md) | marketing | Website page texts and SEO (live on save) |
+| [`reports`](skills/reports/SKILL.md) | insights | Sales, funnel, site, and campaign reports |
+| [`profile`](skills/profile/SKILL.md) | account | Account, permissions, credits, invoices |
 
-Install **mora-core** with any domain skill (or the whole repo).
+Install **mora-core** with any domain skill (or the whole repo). Each domain skill also works alone.
 
 ## Install
 
-1. Connect Mora MCP (OAuth). URL: `{API}/v1/mcp`.
-2. Download a skill folder (or the whole repo).
-3. **Claude.ai** → Settings → Capabilities → Skills → Upload.
-4. **Claude Code** → copy into `.claude/skills/` (or project skills).
-5. **ChatGPT / Codex** → Skills sidebar / `$skill-installer`, or repo `.agents/skills`. Optional UI metadata lives in each skill’s `agents/openai.yaml`.
+1. Connect Mora MCP (OAuth) at `https://api.mora.mobi/v1/mcp`, following the webapp guide for your host.
+2. Download a skill folder (or the whole `skills/` directory).
+3. Install it in your host:
 
-Webapp guides: `/connections/claude` and `/connections/chatgpt`.
+| Host | Where |
+| --- | --- |
+| Claude.ai / Claude Desktop | Settings → Capabilities → Skills → Upload (zip of the skill folder) |
+| Claude Code | `.claude/skills/<name>/` (project) or `~/.claude/skills/<name>/` |
+| ChatGPT / Codex | Skills sidebar, `$skill-installer`, or `.agents/skills/<name>/`. UI metadata: `agents/openai.yaml` |
+| Muse (Meta) | Muse reads Agent Skills folders. Add the skill folders to the workspace's skills directory (see Meta's docs for the path) |
+| Others (Cursor, etc.) | Any host that supports the Agent Skills format |
 
 ## Layout
 
 ```text
-skills/
-  <name>/
-    SKILL.md              # required — short router
-    references/           # optional — loaded on demand
-    agents/openai.yaml    # optional — ChatGPT/Codex UI metadata
+skills/<name>/
+  SKILL.md              # required: frontmatter (routing) + short workflow
+  references/           # optional: tools.md, examples.md, loaded on demand
+  agents/openai.yaml    # optional: ChatGPT/Codex display metadata
+catalog/tools.json      # canonical MCP tool list and owning skill (lint source)
+docs/AUTHORING.md       # writing rules and template
+scripts/                # spec check, Mora lint, version policy, catalog sync
+tests/                  # regression tests (node --test)
+CHANGELOG.md            # release notes; one entry per package version
 ```
 
-## Authoring (Claude + OpenAI)
+## Authoring
 
-Aligned with [Claude skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and [OpenAI build skills](https://learn.chatgpt.com/docs/build-skills):
+Rules, template, and the reasoning behind them: [docs/AUTHORING.md](docs/AUTHORING.md). Short version:
 
-| Rule | Why |
-| --- | --- |
-| One skill = one job | Avoid routing collisions |
-| Description = routing logic | Front-load triggers; include **Use when** and **Do not use when** (EN + PT terms) |
-| Keep `SKILL.md` short | Progressive disclosure; details in `references/` |
-| References one level deep | Hosts load linked files on demand |
-| Imperative steps + examples | Clear inputs/outputs; examples only when quality depends on them |
-| Prefer instructions over scripts | Scripts only for fragile/deterministic work |
-| Domain skills self-contained | Safe if uploaded alone; mora-core still recommended |
-
-### Description checklist
-
-- Third person (WHAT + WHEN).
-- Trigger keywords early (hosts may truncate long description lists).
-- Explicit **Do not use when** pointing to sibling skills.
-- Max 1024 characters.
+- The description routes: third person, **Use when** with PT + EN trigger words, **Do not use** naming the sibling skill.
+- Every domain skill has the same sections: Before you start → Tools → Workflow → Rules → Output → References → Related skills.
+- Read → confirm → write → report from the tool result. Never invent IDs, prices, dates, or credits.
+- Canonical tool ids (`mora.core.*`), matched on the last segment because hosts rename MCP tools.
+- No host-specific syntax in `SKILL.md`; host metadata lives in `agents/`.
 
 ### Validate
 
 ```bash
 npm ci
-npm run validate
+npm run ci         # spec + lint + regression tests + version check
 ```
 
-CI runs the same gate on every PR.
+Relevant changes require version bumps (each changed skill, `package.json`, `CHANGELOG.md`); see [Versioning](docs/AUTHORING.md#versioning).
+
+CI runs the same gate on every PR. The lint also blocks secrets, internal hostnames, internal ports, and private auth headers, because this repo is public.
+
+## Security
+
+This repo is public and contains instructions only: no credentials, no internal infrastructure. Access control lives in the Mora API (OAuth per agency, per-tool permissions, rate limits), not in these files. See [SECURITY.md](SECURITY.md).
 
 ## Spec fields we use
 
