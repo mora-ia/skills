@@ -1,48 +1,69 @@
 ---
 name: visits
 description: >
-  List, create, and update Mora property visits via MCP. Use when scheduling
-  visits, visitas, confirming attendance, or checking visit status. Do not use
-  for lead stage-only changes, listing edits, or Meta campaigns.
+  Lists, schedules, reschedules, completes, and cancels property visits in Mora
+  via Mora MCP. Use when the user mentions visita, visitas, agendar, agendadas, remarcar, cancelar
+  visita, visita realizada, agenda, or visit status. Do not use for changing
+  only a lead's stage or logging a call (leads), editing listings (properties),
+  Meta ads (meta), or credits (profile).
 license: Apache-2.0
-compatibility: Requires Mora MCP OAuth at {API}/v1/mcp. Follow mora-core for shared rules.
+compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HTTPS (443). Follows mora-core rules.
 metadata:
   author: mora-ia
   pack: crm
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
-# Visits
+# Mora visits
 
-Requires Mora MCP (`mora.core.*`). Install `mora-core` alongside this skill for full shared conventions.
+Help a broker schedule and manage property visits, tied to a real lead and listing, at an unambiguous local date and time.
 
-## Shared rules
+## Before you start
 
-No invented visit IDs. Confirm lead identity and local date/time before create. Prefer update over duplicate create. Prefer MCP over guessing.
+- Needs Mora MCP at `https://api.mora.mobi/v1/mcp` (HTTPS, port 443). Tools are named `mora.core.<tool>`; your host may show `mora_core_<tool>` or `mcp__mora__<tool>`, so match on the last segment.
+- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, or `/connections/mcp`. Do not answer from memory.
+- Every write needs an `idempotencyKey`: one new UUID per confirmed intent, reused only when retrying that same call.
+- If the `mora-core` skill is installed, its rules apply. The essentials are repeated here.
 
 ## Tools
 
-- `mora.core.visits_list`
-- `mora.core.visit_create` (idempotent)
-- `mora.core.visit_update` (idempotent)
-- `mora.core.attendance_create` — logged interactions
+| Tool | Type | Use for |
+| --- | --- | --- |
+| `mora.core.visits_list` | read | Visits by period, status, or broker; duplicate check |
+| `mora.core.visit_create` | write | Schedule a visit |
+| `mora.core.visit_update` | write | Reschedule, mark done, or cancel |
+
+Also used: `mora.core.leads_list` / `mora.core.lead_get` and `mora.core.properties_list` / `mora.core.property_get` to resolve IDs, and `mora.core.profile_get` for the agency timezone.
+
+Parameters: [references/tools.md](references/tools.md).
 
 ## Workflow
 
-1. Tie visits to a known lead and property when possible (`leads` / `properties` skills).
-2. Confirm date/time in the agency timezone before create.
-3. Prefer update over duplicate create.
+1. **Who and where**: find the lead and the listing via MCP. If either is ambiguous, ask.
+2. **When**: get the agency timezone from `profile_get`. Turn relative dates ("amanhã às 15h") into ISO-8601 with offset.
+3. **Duplicates**: `visits_list` around that date with `status: "scheduled"`. If the lead already has a visit to that listing, offer to update it instead.
+4. **Confirm**: "Agendar visita de **Ana Souza** ao **Apto Rua Harmonia** em **qui, 10/12 às 15h** (horário de Brasília). Confirma?"
+5. **Write**: `visit_create` (`leadId`, `propertyId`, `scheduledAt`, `status: "scheduled"`) or `visit_update` (`visitId` + changed fields).
+6. **Report** from the tool result. Offer a confirmation message for the lead in agency voice if useful.
 
-## Don't
+## Rules
 
-- Schedule without confirming lead identity.
-- Invent visit IDs.
+- Never create a visit without a confirmed lead, listing, and absolute local date and time.
+- Prefer `visit_update` over a second `visit_create`.
+- Status values are `scheduled`, `done`, `canceled`. Cancel by updating the status; confirm first.
+- Visit IDs and times come only from tool results.
+
+## Output
+
+- Lists: local date/time, lead, listing, status. Sorted by date.
+- After a write: one line with the final date/time and status from the result.
 
 ## References
 
-- Example flows: [references/examples.md](references/examples.md)
+- Tool parameters: [references/tools.md](references/tools.md)
+- Worked examples: [references/examples.md](references/examples.md)
 
-## Related
+## Related skills
 
-- Lead context → `leads` skill
-- Property context → `properties` skill
+- Lead identity, stage, or logging a call → `leads`
+- Listing identity → `properties`

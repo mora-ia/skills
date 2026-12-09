@@ -1,0 +1,145 @@
+{
+  "$comment": "Canonical Mora MCP tools (34) and the skill that owns each. reserved = used only by Mora apps; skills tell external agents not to call them. scripts/lint-skills.mjs checks skills against this list. Keep in sync with the MCP server's tools/list.",
+  "tools": {
+    "mora.core.leads_summary": {
+      "owner": "leads",
+      "kind": "read"
+    },
+    "mora.core.leads_list": {
+      "owner": "leads",
+      "kind": "read"
+    },
+    "mora.core.lead_get": {
+      "owner": "leads",
+      "kind": "read"
+    },
+    "mora.core.pipelines_list": {
+      "owner": "leads",
+      "kind": "read"
+    },
+    "mora.core.lead_create": {
+      "owner": "leads",
+      "kind": "write"
+    },
+    "mora.core.lead_update": {
+      "owner": "leads",
+      "kind": "write"
+    },
+    "mora.core.attendance_create": {
+      "owner": "leads",
+      "kind": "write"
+    },
+    "mora.core.properties_list": {
+      "owner": "properties",
+      "kind": "read"
+    },
+    "mora.core.property_get": {
+      "owner": "properties",
+      "kind": "read"
+    },
+    "mora.core.property_update": {
+      "owner": "properties",
+      "kind": "write"
+    },
+    "mora.core.property_photo_from_url": {
+      "owner": "properties",
+      "kind": "write"
+    },
+    "mora.core.property_enrich_places": {
+      "owner": "properties",
+      "kind": "write"
+    },
+    "mora.core.property_import_approve": {
+      "owner": "properties",
+      "kind": "write"
+    },
+    "mora.core.property_upsert": {
+      "owner": "properties",
+      "kind": "write"
+    },
+    "mora.core.developments_list": {
+      "owner": "properties",
+      "kind": "read"
+    },
+    "mora.core.development_get": {
+      "owner": "properties",
+      "kind": "read"
+    },
+    "mora.core.development_upsert": {
+      "owner": "properties",
+      "kind": "write"
+    },
+    "mora.core.visits_list": {
+      "owner": "visits",
+      "kind": "read"
+    },
+    "mora.core.visit_create": {
+      "owner": "visits",
+      "kind": "write"
+    },
+    "mora.core.visit_update": {
+      "owner": "visits",
+      "kind": "write"
+    },
+    "mora.core.meta_campaigns_list": {
+      "owner": "meta",
+      "kind": "read"
+    },
+    "mora.core.meta_campaign_create": {
+      "owner": "meta",
+      "kind": "write"
+    },
+    "mora.core.reports_get": {
+      "owner": "reports",
+      "kind": "read"
+    },
+    "mora.core.site_get": {
+      "owner": "site",
+      "kind": "read"
+    },
+    "mora.core.site_text_update": {
+      "owner": "site",
+      "kind": "write"
+    },
+    "mora.core.profile_get": {
+      "owner": "profile",
+      "kind": "read"
+    },
+    "mora.core.quota_get": {
+      "owner": "profile",
+      "kind": "read"
+    },
+    "mora.core.billing_get": {
+      "owner": "profile",
+      "kind": "read"
+    },
+    "mora.core.plugins_list": {
+      "owner": "profile",
+      "kind": "read"
+    },
+    "mora.core.mcps_list": {
+      "owner": "profile",
+      "kind": "read"
+    },
+    "mora.core.credits_spend": {
+      "owner": "mora-core",
+      "kind": "write",
+      "reserved": true
+    },
+    "mora.core.credits_refund": {
+      "owner": "mora-core",
+      "kind": "write",
+      "reserved": true
+    },
+    "mora.core.chat_session_get": {
+      "owner": "mora-core",
+      "kind": "read",
+      "reserved": true
+    },
+    "mora.core.chat_session_append": {
+      "owner": "mora-core",
+      "kind": "write",
+      "reserved": true
+    }
+  }
+}

@@ -1,33 +1,112 @@
-# Mora MCP
+# Mora MCP reference
 
-## Connect
+## Contents
 
-1. User authorizes Mora MCP via OAuth in Claude or ChatGPT.
-2. Endpoint: `{API}/v1/mcp` (tenant API base from Mora).
-3. Webapp guides: `/connections/claude`, `/connections/chatgpt`.
+- Connection
+- Aliases
+- Writes and idempotency keys
+- Pagination and limits
+- Errors
+- Permissions
+- Tools reserved for Mora apps
+- Dates and timezone
 
-If tools are missing or auth fails, stop inventing data and ask the user to reconnect MCP.
+## Connection
 
-## Tool naming
+| Item | Value |
+| --- | --- |
+| MCP endpoint | `https://api.mora.mobi/v1/mcp` |
+| Port | `443` (HTTPS/TLS only). No other port is public. |
+| Transport | MCP Streamable HTTP (JSON-RPC 2.0), stateless |
+| Auth | OAuth 2.1 authorization code + PKCE `S256`, dynamic client registration, scope `mcp`, bearer token in the `Authorization` header |
+| OAuth discovery | `https://api.mora.mobi/.well-known/oauth-protected-resource` |
+| Authorization server metadata | `https://api.mora.mobi/.well-known/oauth-authorization-server` |
 
-Canonical names use the full MCP tool id, e.g. `mora.core.leads_list`. Do not abbreviate in instructions or replies when naming a tool.
+The AI host runs the OAuth flow. The agent never asks for, stores, or prints a token. The token is bound to the agency (imobiliária) chosen on the consent screen; every call acts on that agency only.
 
-## Writes
+If tools are missing or a call fails with an auth error, stop and send the user to the webapp alias for their host (below).
 
-- Marked idempotent in domain skills: safe to retry the same intent once confirmed.
-- Still confirm with the user when the change is ambiguous (wrong lead, spend, schedule).
-- Prefer update over create when an id is already known.
+## Aliases
+
+### Webapp routes (`https://app.mora.mobi`)
+
+| Route | Use |
+| --- | --- |
+| `/connections/claude` | Connect Claude |
+| `/connections/chatgpt` | Connect ChatGPT / Codex |
+| `/connections/mcp` | Connect any other MCP host (Muse, Cursor, …) |
+| `/connections/meta` | Link the Meta ad account |
+
+### Tool names
+
+Skills use canonical ids `mora.core.<tool>`. Hosts may expose them as:
+
+| Host style | Example |
+| --- | --- |
+| Canonical | `mora.core.leads_list` |
+| Dots replaced | `mora_core_leads_list` |
+| Server-prefixed | `mcp__mora__leads_list`, `mora__leads_list` |
+
+Match on the final segment. The live schema from `tools/list` is authoritative. `tools/list` only shows tools the signed-in user has permission for; a missing tool usually means a missing permission.
+
+## Writes and idempotency keys
+
+Every write tool requires an idempotency key, passed as the `idempotencyKey` argument when the host does not send an `Idempotency-Key` header.
+
+1. Generate one random key (UUID) per confirmed user intent.
+2. Reuse the same key if you retry that same call after a timeout or network error.
+3. Use a new key for a new intent, even if the payload looks identical.
+
+Idempotency makes retries safe. It does not replace user confirmation for ambiguous, scheduling, publishing, or spending actions.
+
+Confirmation format (one line, in the user's language):
+
+> Vou mover **Ana Souza** de *Novo* para *Visita*. Confirma?
+
+## Pagination and limits
+
+- List tools take `limit` (1–20, default 10) and an opaque `cursor`. Pass back the cursor from the previous page; never build one.
+- Rate limit: 60 requests per minute per connection. On HTTP 429, wait and retry once; do not loop.
 
 ## Errors
 
-| Situation | Action |
+| Error / situation | Do |
 | --- | --- |
-| Auth / disconnected | Point to webapp connection page; do not guess data |
-| Not found | Re-list or ask for id; do not invent a substitute |
-| Permission denied | State missing permission; suggest profile/permissions check |
-| Insufficient credits | Buy-credits path; do not retry-spend loops |
-| Soft-fail / retryable (photo, places) | Surface as retryable; do not claim success |
+| Auth failed / disconnected | Send the user to the webapp alias for their host. Do not guess data. |
+| `unknown_tool` | The tool is not published. Re-read `tools/list`; do not invent a substitute. |
+| `forbidden: … requires a permission` | Name the permission (table below); an agency admin can grant it. |
+| Not found | Re-list or ask for the right record. Never substitute a similar one. |
+| Validation error | Say which field failed and ask for a valid value. |
+| `lead_already_exists` | A lead with that phone exists; its id is in the error details. Offer `lead_update` instead. |
+| `property_revision_conflict` | The listing changed since you read it. Re-read with `property_get`, show the difference, confirm again. |
+| `places_not_configured` / `places_unavailable` | Soft-fail: nearby places were not updated. Report as not done. |
+| HTTP 429 | Rate limit. Wait, retry once. |
+| Insufficient credits | Tell the user to buy credits in the webapp. Do not retry. |
+| Unexpected / 5xx | Report the failure plainly; retry at most once with the same idempotency key. |
 
-## Timezone
+## Permissions
 
-Use the agency timezone from profile/org context when scheduling. Confirm local date/time with the user before `visit_create`.
+| Permission | Tools |
+| --- | --- |
+| `ai.use` | Required for every MCP call; `profile_get`, `quota_get`, `plugins_list`, `mcps_list` |
+| `leads.view` | `leads_list`, `leads_summary`, `lead_get`, `pipelines_list`, `visits_list` |
+| `leads.manage` | `lead_create`, `lead_update`, `attendance_create`, `visit_create`, `visit_update` |
+| `properties.view` | `properties_list`, `property_get`, `developments_list`, `development_get` |
+| `properties.manage` | `property_update`, `property_photo_from_url`, `property_enrich_places`, `property_import_approve`, `property_upsert`, `development_upsert` |
+| `agency.view` / `agency.manage` | `meta_campaigns_list` / `meta_campaign_create` |
+| `home.view` | `reports_get` |
+| `sites.view` / `sites.manage` | `site_get` / `site_text_update` |
+| `finance.view` | `billing_get` |
+
+Without `leads.all`, lead and visit lists only include the signed-in broker's own portfolio.
+
+## Tools reserved for Mora apps
+
+`mora.core.credits_spend`, `mora.core.credits_refund`, `mora.core.chat_session_get`, and `mora.core.chat_session_append` serve Mora's own apps. External agents do not call them, even if they appear in `tools/list`. Connecting through MCP does not consume AI credits.
+
+## Dates and timezone
+
+- Use the agency timezone from `mora.core.profile_get` (org context); if absent, ask the user.
+- Date-only fields use `YYYY-MM-DD`; date-time fields use ISO-8601 with the timezone offset.
+- Resolve relative dates ("amanhã", "sexta") to an absolute date and time and repeat it back before any scheduling write.
+- In replies, write dates in the user's locale (e.g. `sex, 11/12 às 10h`).

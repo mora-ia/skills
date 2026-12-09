@@ -1,14 +1,21 @@
 {
   "name": "@mora-ia/skills",
   "private": true,
-  "version": "1.0.0",
-  "description": "Mora Agent Skills for Claude, ChatGPT, and other Agent Skills hosts",
+  "version": "2.0.0",
+  "description": "Mora Agent Skills for Claude, ChatGPT/Codex, Muse, and other Agent Skills hosts",
   "license": "Apache-2.0",
   "scripts": {
-    "validate": "node scripts/validate-skills.mjs",
-    "validate:ci": "npm run validate"
+    "validate": "node scripts/validate-skills.mjs && node scripts/lint-skills.mjs",
+    "validate:spec": "node scripts/validate-skills.mjs",
+    "lint": "node scripts/lint-skills.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "check:versions": "node scripts/check-versions.mjs",
+    "check:catalog": "node scripts/check-catalog-sync.mjs",
+    "ci": "npm run validate && npm test && npm run check:versions",
+    "validate:ci": "npm run ci"
   },
   "devDependencies": {
-    "skills-ref": "0.1.5"
+    "skills-ref": "0.1.5",
+    "js-yaml": "4.3.2"
   }
 }
