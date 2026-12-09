@@ -24,6 +24,10 @@
 
 The AI host runs the OAuth flow. The agent never asks for, stores, or prints a token. The token is bound to the agency (imobiliária) chosen on the consent screen; every call acts on that agency only.
 
+- **Another agency:** the user reconnects and picks it on the consent screen. One connection never switches agency.
+- **Permissions:** checked on every call against the user's current access. A permission granted or removed by an admin applies on the next call; no reconnect needed.
+- **Session renewal:** the host renews the session by itself (refresh token, up to 30 days). If renewal fails, or the user left the agency or lost AI access, the user reconnects.
+
 If tools are missing or a call fails with an auth error, stop and send the user to the webapp alias for their host (below).
 
 ## Aliases
@@ -34,7 +38,8 @@ If tools are missing or a call fails with an auth error, stop and send the user 
 | --- | --- |
 | `/connections/claude` | Connect Claude |
 | `/connections/chatgpt` | Connect ChatGPT / Codex |
-| `/connections/mcp` | Connect any other MCP host (Muse, Cursor, …) |
+| `/connections/muse` | Connect Muse (Meta) |
+| `/connections/mcp` | Connect any other MCP host (Cursor, …) |
 | `/connections/meta` | Link the Meta ad account |
 
 ### Tool names
@@ -51,7 +56,7 @@ Match on the final segment. The live schema from `tools/list` is authoritative. 
 
 ## Writes and idempotency keys
 
-Every write tool requires an idempotency key, passed as the `idempotencyKey` argument when the host does not send an `Idempotency-Key` header.
+Every write tool requires an idempotency key, passed as the `idempotencyKey` argument when the host does not send an `Idempotency-Key` header. The one exception is the import approval step of the `properties` skill, which takes no key.
 
 1. Generate one random key (UUID) per confirmed user intent.
 2. Reuse the same key if you retry that same call after a timeout or network error.
@@ -77,8 +82,12 @@ Confirmation format (one line, in the user's language):
 | `forbidden: … requires a permission` | Name the permission (table below); an agency admin can grant it. |
 | Not found | Re-list or ask for the right record. Never substitute a similar one. |
 | Validation error | Say which field failed and ask for a valid value. |
+| `idempotency_key_required` | The write had no key. Retry once with a new key. |
+| `idempotency_conflict` | That key was already used with a different payload. Use a new key for the new intent. |
+| `trial_expired` / `billing_payment_due` (HTTP 403) | The agency's access is blocked by billing. Tell the user an admin regularizes it in the webapp. Do not retry. |
 | `lead_already_exists` | A lead with that phone exists; its id is in the error details. Offer `lead_update` instead. |
 | `property_revision_conflict` | The listing changed since you read it. Re-read with `property_get`, show the difference, confirm again. |
+| `page_revision_conflict` | The site page changed since you read it. Re-read with `site_get`, show the difference, confirm again. |
 | `places_not_configured` / `places_unavailable` | Soft-fail: nearby places were not updated. Report as not done. |
 | HTTP 429 | Rate limit. Wait, retry once. |
 | Insufficient credits | Tell the user to buy credits in the webapp. Do not retry. |
@@ -106,7 +115,7 @@ Without `leads.all`, lead and visit lists only include the signed-in broker's ow
 
 ## Dates and timezone
 
-- Use the agency timezone from `mora.core.profile_get` (org context); if absent, ask the user.
+- Mora tools return no timezone. Agencies are in Brazil: propose horário de Brasília (UTC−03:00) and confirm it with the user before any scheduling write.
 - Date-only fields use `YYYY-MM-DD`; date-time fields use ISO-8601 with the timezone offset.
 - Resolve relative dates ("amanhã", "sexta") to an absolute date and time and repeat it back before any scheduling write.
 - In replies, write dates in the user's locale (e.g. `sex, 11/12 às 10h`).

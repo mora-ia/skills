@@ -10,6 +10,6 @@ Canonical ids. The live MCP schema is authoritative; when it differs from this f
 
 ## Date handling
 
-- Timezone: from `mora.core.profile_get`. If unavailable, ask the user.
+- Timezone: Mora tools return none. Use horário de Brasília (UTC−03:00, `-03:00`) unless the user says otherwise, and state it in the confirmation.
 - Repeat the absolute date, weekday, and time back to the user before writing.
 - A past date usually means "log a visit that happened": create with `status: "done"` after confirming.

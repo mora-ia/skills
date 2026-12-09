@@ -12,7 +12,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: marketing
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Mora Meta campaigns
@@ -22,7 +22,7 @@ Help a broker see their Meta campaigns and create new ones. New campaigns are cr
 ## Before you start
 
 - Needs Mora MCP at `https://api.mora.mobi/v1/mcp` (HTTPS, port 443). Tools are named `mora.core.<tool>`; your host may show `mora_core_<tool>` or `mcp__mora__<tool>`, so match on the last segment.
-- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, or `/connections/mcp`. Do not answer from memory.
+- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp`. Do not answer from memory.
 - Every write needs an `idempotencyKey`: one new UUID per confirmed intent, reused only when retrying that same call.
 - If the `mora-core` skill is installed, its rules apply. The essentials are repeated here.
 - If Meta is not linked, send the user to `https://app.mora.mobi/connections/meta`.

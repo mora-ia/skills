@@ -1,145 +1,373 @@
 {
-  "$comment": "Canonical Mora MCP tools (34) and the skill that owns each. reserved = used only by Mora apps; skills tell external agents not to call them. scripts/lint-skills.mjs checks skills against this list. Keep in sync with the MCP server's tools/list.",
+  "$comment": "Canonical Mora MCP tools (34) and the skill that owns each. reserved = used only by Mora apps; skills tell external agents not to call them. scripts/lint-skills.mjs checks skills against this list. params = input names from the live tools/list schema. Keep in sync with the MCP server's tools/list (npm run check:catalog -- <saved tools/list JSON>). fields = camelCase response fields skills may name (not inputs).",
+  "fields": [
+    "approvalToken",
+    "blockId",
+    "seoDescription",
+    "seoTitle",
+    "targetDays"
+  ],
   "tools": {
     "mora.core.leads_summary": {
       "owner": "leads",
-      "kind": "read"
+      "kind": "read",
+      "params": []
     },
     "mora.core.leads_list": {
       "owner": "leads",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "brokerUserId",
+        "campaign",
+        "cursor",
+        "from",
+        "limit",
+        "origin",
+        "overdue",
+        "propertyId",
+        "q",
+        "sort",
+        "source",
+        "stage",
+        "to",
+        "unassigned"
+      ]
     },
     "mora.core.lead_get": {
       "owner": "leads",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "leadId"
+      ]
     },
     "mora.core.pipelines_list": {
       "owner": "leads",
-      "kind": "read"
+      "kind": "read",
+      "params": []
     },
     "mora.core.lead_create": {
       "owner": "leads",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "allowDuplicate",
+        "birthDate",
+        "brokerUserId",
+        "campaign",
+        "developmentId",
+        "email",
+        "idempotencyKey",
+        "name",
+        "note",
+        "origin",
+        "phone",
+        "propertyId",
+        "returnAt",
+        "score",
+        "stage",
+        "value"
+      ]
     },
     "mora.core.lead_update": {
       "owner": "leads",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "birthDate",
+        "brokerUserId",
+        "campaign",
+        "email",
+        "idempotencyKey",
+        "leadId",
+        "name",
+        "note",
+        "origin",
+        "phone",
+        "propertyId",
+        "returnAt",
+        "score",
+        "stage",
+        "value"
+      ]
     },
     "mora.core.attendance_create": {
       "owner": "leads",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "at",
+        "body",
+        "brokerUserId",
+        "channel",
+        "idempotencyKey",
+        "leadId"
+      ]
     },
     "mora.core.properties_list": {
       "owner": "properties",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "areaMax",
+        "areaMin",
+        "available",
+        "city",
+        "condominium",
+        "cursor",
+        "developmentId",
+        "direction",
+        "district",
+        "furnished",
+        "kind",
+        "limit",
+        "priceMax",
+        "priceMin",
+        "purpose",
+        "q",
+        "roomsMax",
+        "roomsMin",
+        "situation",
+        "sort",
+        "state"
+      ]
     },
     "mora.core.property_get": {
       "owner": "properties",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "propertyId"
+      ]
     },
     "mora.core.property_update": {
       "owner": "properties",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "available",
+        "bodyJson",
+        "description",
+        "expectedRevision",
+        "idempotencyKey",
+        "notes",
+        "price",
+        "promo",
+        "promotional",
+        "propertyId",
+        "rentalPrice",
+        "situation",
+        "title"
+      ]
     },
     "mora.core.property_photo_from_url": {
       "owner": "properties",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "idempotencyKey",
+        "imageUrl",
+        "propertyId"
+      ]
     },
     "mora.core.property_enrich_places": {
       "owner": "properties",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "idempotencyKey",
+        "propertyId"
+      ]
     },
     "mora.core.property_import_approve": {
       "owner": "properties",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "bodyJson",
+        "externalRef",
+        "sourceUrl"
+      ]
     },
     "mora.core.property_upsert": {
       "owner": "properties",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "approvalToken",
+        "bodyJson",
+        "externalRef",
+        "idempotencyKey",
+        "propertyId",
+        "sourceUrl"
+      ]
     },
     "mora.core.developments_list": {
       "owner": "properties",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "city",
+        "cursor",
+        "direction",
+        "limit",
+        "purpose",
+        "q",
+        "shape",
+        "sort"
+      ]
     },
     "mora.core.development_get": {
       "owner": "properties",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "developmentId"
+      ]
     },
     "mora.core.development_upsert": {
       "owner": "properties",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "bodyJson",
+        "developmentId",
+        "idempotencyKey"
+      ]
     },
     "mora.core.visits_list": {
       "owner": "visits",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "brokerUserId",
+        "cursor",
+        "from",
+        "limit",
+        "status",
+        "to"
+      ]
     },
     "mora.core.visit_create": {
       "owner": "visits",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "brokerUserId",
+        "idempotencyKey",
+        "leadId",
+        "note",
+        "propertyId",
+        "scheduledAt",
+        "status"
+      ]
     },
     "mora.core.visit_update": {
       "owner": "visits",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "brokerUserId",
+        "idempotencyKey",
+        "leadId",
+        "note",
+        "propertyId",
+        "scheduledAt",
+        "status",
+        "visitId"
+      ]
     },
     "mora.core.meta_campaigns_list": {
       "owner": "meta",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "cursor",
+        "limit"
+      ]
     },
     "mora.core.meta_campaign_create": {
       "owner": "meta",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "adAccountId",
+        "idempotencyKey",
+        "name"
+      ]
     },
     "mora.core.reports_get": {
       "owner": "reports",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "from",
+        "period",
+        "slice",
+        "to"
+      ]
     },
     "mora.core.site_get": {
       "owner": "site",
-      "kind": "read"
+      "kind": "read",
+      "params": [
+        "domainId",
+        "pageKey"
+      ]
     },
     "mora.core.site_text_update": {
       "owner": "site",
-      "kind": "write"
+      "kind": "write",
+      "params": [
+        "blocksJson",
+        "domainId",
+        "expectedRevision",
+        "idempotencyKey",
+        "pageKey",
+        "seoDescription",
+        "seoTitle",
+        "title"
+      ]
     },
     "mora.core.profile_get": {
       "owner": "profile",
-      "kind": "read"
+      "kind": "read",
+      "params": []
     },
     "mora.core.quota_get": {
       "owner": "profile",
-      "kind": "read"
+      "kind": "read",
+      "params": []
     },
     "mora.core.billing_get": {
       "owner": "profile",
-      "kind": "read"
+      "kind": "read",
+      "params": []
     },
     "mora.core.plugins_list": {
       "owner": "profile",
-      "kind": "read"
+      "kind": "read",
+      "params": []
     },
     "mora.core.mcps_list": {
       "owner": "profile",
-      "kind": "read"
+      "kind": "read",
+      "params": []
     },
     "mora.core.credits_spend": {
       "owner": "mora-core",
       "kind": "write",
-      "reserved": true
+      "reserved": true,
+      "params": [
+        "idempotencyKey",
+        "units"
+      ]
     },
     "mora.core.credits_refund": {
       "owner": "mora-core",
       "kind": "write",
-      "reserved": true
+      "reserved": true,
+      "params": [
+        "idempotencyKey"
+      ]
     },
     "mora.core.chat_session_get": {
       "owner": "mora-core",
       "kind": "read",
-      "reserved": true
+      "reserved": true,
+      "params": [
+        "sessionId"
+      ]
     },
     "mora.core.chat_session_append": {
       "owner": "mora-core",
       "kind": "write",
-      "reserved": true
+      "reserved": true,
+      "params": [
+        "idempotencyKey",
+        "messages",
+        "sessionId"
+      ]
     }
   }
 }

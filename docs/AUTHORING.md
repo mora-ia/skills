@@ -78,7 +78,7 @@ metadata:
 
 ## Adding a tool
 
-1. Add it to `catalog/tools.json` with its `owner` skill and `kind` (`reserved: true` if only Mora apps may call it).
+1. Add it to `catalog/tools.json` with its `owner` skill, `kind` and `params` (the input names from the server `tools/list`; `reserved: true` if only Mora apps may call it). A response field a skill must name in backticks goes in the top-level `fields` list.
 2. Add a row to the owner skill's `## Tools` table, plus notes in `references/tools.md` if needed.
 3. If it writes, spends, or schedules, add a confirmation step to the workflow.
 4. Run `npm run validate`.
@@ -103,5 +103,8 @@ Semver for skills and the package: **patch** for wording or examples, **minor** 
 | `lint-rules.test.mjs` | Each lint rule still catches its defect, including public-safety probes |
 | `routing.test.mjs` | Typical PT-BR requests and each `default_prompt` route to the right skill by description |
 | `versions.test.mjs` | Version-bump policy logic |
+| `catalog-sync.test.mjs` | Catalog vs server `tools/list`: missing tools, renamed params, hidden reserved tools |
 
-When you change a description, run `npm test`: a routing failure means two skills now compete for the same request. When the server adds or removes tools, run `npm run check:catalog -- <file with tool ids>` and update `catalog/tools.json`.
+When you change a description, run `npm test`: a routing failure means two skills now compete for the same request. When the server changes tools or inputs, save a `tools/list` response (JSON or SSE; a plain list of ids checks ids only), run `npm run check:catalog -- <file>` and update `catalog/tools.json`. Reserved tools hidden from your token show as notes, not errors.
+
+Lint also checks names: a camelCase token in backticks must be a known param or field, and when the line names exactly one tool it must be that tool's input.
