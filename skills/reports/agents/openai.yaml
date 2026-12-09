@@ -1,0 +1,7 @@
+interface:
+  display_name: "Mora Reports"
+  short_description: "Sales, funnel, site, and campaign reports"
+  default_prompt: "Como foram minhas vendas este mês?"
+
+policy:
+  allow_implicit_invocation: true

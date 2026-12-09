@@ -1,0 +1,7 @@
+interface:
+  display_name: "Mora Site"
+  short_description: "Edit agency website texts and SEO"
+  default_prompt: "Quais páginas tem no meu site?"
+
+policy:
+  allow_implicit_invocation: true

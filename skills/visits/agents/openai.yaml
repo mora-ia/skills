@@ -1,7 +1,7 @@
 interface:
   display_name: "Mora Visits"
-  short_description: "Schedule and update property visits"
-  default_prompt: "Schedule or update a Mora visit via MCP."
+  short_description: "Schedule, reschedule, and track visits"
+  default_prompt: "Quais visitas tenho agendadas esta semana?"
 
 policy:
   allow_implicit_invocation: true

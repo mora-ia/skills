@@ -1,28 +1,42 @@
 # Leads tools
 
-Canonical MCP tool ids. Exact schemas come from the live MCP connector—prefer tool descriptors over this file when they differ.
+Canonical ids. The live MCP schema is authoritative; when it differs from this file, follow the schema. Lists take `limit` (1–20, default 10) and an opaque `cursor`. Without the `leads.all` permission, lists only show the signed-in broker's portfolio.
 
-## `mora.core.leads_list`
+## `mora.core.leads_summary` (read)
 
-Queue with filters (stage, attention, search, pagination as exposed by MCP).
+Aggregated totals for the agency (or the broker's scope).
 
-**Do:** Start here for “what’s in the funnel?” before updating a single lead.
+## `mora.core.leads_list` (read)
 
-## `mora.core.leads_summary`
+| Param | Values |
+| --- | --- |
+| `q` | Name, email, phone, listing, code, development, origin, source, campaign, or broker |
+| `stage` | Stage slug (default pipeline: `new`, `visit`, `proposal`, `closed`) |
+| `origin` | `portal`, `google`, `meta`, `instagram`, `whatsapp` |
+| `source` | `internal`, `meta`, `sites`, `canalpro`, `chavesnamao`, `openapi` |
+| `brokerUserId`, `unassigned`, `propertyId`, `campaign` | Filters |
+| `from`, `to` | `YYYY-MM-DD` (entry date) |
+| `overdue` | Only leads with an overdue follow-up |
+| `sort` | `oldest` (default) or `newest` |
 
-Totals and attention counts for the org/queue.
+## `mora.core.lead_get` (read)
 
-**Do:** Use for dashboards and “how many need attention?”.
+`leadId` → compact lead with recent activity and linked listing.
 
-## `mora.core.lead_get`
+## `mora.core.pipelines_list` (read)
 
-Single lead by id.
+Pipelines and stages: `id` (slug used in `stage`), `name`, `color`, `outcome` (`none`/`won`/`lost`), `targetDays` (idle alert).
 
-**Do:** Load before `lead_update` when the user names one lead.
+## `mora.core.lead_create` (write)
 
-## `mora.core.lead_update`
+Required: `name` (≤120), `phone` (with DDD). Optional: `email`, `stage` (default `new`), `origin`, `campaign`, `propertyId` **or** `developmentId`, `brokerUserId` (omit for automatic distribution), `value` (BRL), `score` (0–100), `note` (≤2000), `birthDate`, `returnAt`, `allowDuplicate`, `idempotencyKey`.
 
-Idempotent write: stage, note, return flags as supported by MCP.
+Checks for a visible lead with the same phone first; if found, returns `lead_already_exists` with the existing id. `allowDuplicate: true` only after explicit user confirmation.
 
-**Do:** Confirm target lead + intended stage/note with the user when unclear.
-**Don't:** Invent stage names outside the product vocabulary returned by MCP.
+## `mora.core.lead_update` (write)
+
+`leadId` plus only the fields to change: `name`, `phone`, `email`, `stage` (slug), `origin`, `campaign`, `propertyId`, `brokerUserId`, `value`, `score`, `note` (internal note, ≤2000), `birthDate`, `returnAt` (`YYYY-MM-DD`; empty clears), `idempotencyKey`.
+
+## `mora.core.attendance_create` (write)
+
+`leadId`, `channel` (`whatsapp` | `call` | `note`), `body`, optional `at` (ISO-8601; default now), `brokerUserId`, `idempotencyKey`. Adds to the lead's interaction history.
