@@ -11,7 +11,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: crm
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Mora visits
@@ -21,7 +21,7 @@ Help a broker schedule and manage property visits, tied to a real lead and listi
 ## Before you start
 
 - Needs Mora MCP at `https://api.mora.mobi/v1/mcp` (HTTPS, port 443). Tools are named `mora.core.<tool>`; your host may show `mora_core_<tool>` or `mcp__mora__<tool>`, so match on the last segment.
-- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, or `/connections/mcp`. Do not answer from memory.
+- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp`. Do not answer from memory.
 - Every write needs an `idempotencyKey`: one new UUID per confirmed intent, reused only when retrying that same call.
 - If the `mora-core` skill is installed, its rules apply. The essentials are repeated here.
 
@@ -33,14 +33,14 @@ Help a broker schedule and manage property visits, tied to a real lead and listi
 | `mora.core.visit_create` | write | Schedule a visit |
 | `mora.core.visit_update` | write | Reschedule, mark done, or cancel |
 
-Also used: `mora.core.leads_list` / `mora.core.lead_get` and `mora.core.properties_list` / `mora.core.property_get` to resolve IDs, and `mora.core.profile_get` for the agency timezone.
+Also used: `mora.core.leads_list` / `mora.core.lead_get` and `mora.core.properties_list` / `mora.core.property_get` to resolve IDs.
 
 Parameters: [references/tools.md](references/tools.md).
 
 ## Workflow
 
 1. **Who and where**: find the lead and the listing via MCP. If either is ambiguous, ask.
-2. **When**: get the agency timezone from `profile_get`. Turn relative dates ("amanhã às 15h") into ISO-8601 with offset.
+2. **When**: Mora tools return no timezone; use horário de Brasília (UTC−03:00) unless the user says otherwise, and say so in the confirmation. Turn relative dates ("amanhã às 15h") into ISO-8601 with offset (`-03:00`).
 3. **Duplicates**: `visits_list` around that date with `status: "scheduled"`. If the lead already has a visit to that listing, offer to update it instead.
 4. **Confirm**: "Agendar visita de **Ana Souza** ao **Apto Rua Harmonia** em **qui, 10/12 às 15h** (horário de Brasília). Confirma?"
 5. **Write**: `visit_create` (`leadId`, `propertyId`, `scheduledAt`, `status: "scheduled"`) or `visit_update` (`visitId` + changed fields).

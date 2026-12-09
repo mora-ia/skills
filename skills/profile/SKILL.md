@@ -13,7 +13,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: account
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Mora profile and account
@@ -23,7 +23,7 @@ Answer account questions from live data, and explain permission or credit errors
 ## Before you start
 
 - Needs Mora MCP at `https://api.mora.mobi/v1/mcp` (HTTPS, port 443). Tools are named `mora.core.<tool>`; your host may show `mora_core_<tool>` or `mcp__mora__<tool>`, so match on the last segment.
-- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, or `/connections/mcp`. Do not answer from memory.
+- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp`. Do not answer from memory.
 - Every write needs an `idempotencyKey`: one new UUID per confirmed intent, reused only when retrying that same call.
 - If the `mora-core` skill is installed, its rules apply. The essentials are repeated here.
 
@@ -31,7 +31,7 @@ Answer account questions from live data, and explain permission or credit errors
 
 | Tool | Type | Use for |
 | --- | --- | --- |
-| `mora.core.profile_get` | read | Agency, user, effective permissions, plan, quota, timezone |
+| `mora.core.profile_get` | read | Agency, user and role, effective permissions, billing access, quota, connected MCP count |
 | `mora.core.quota_get` | read | AI credits: granted, used, remaining (daily, monthly, pack) |
 | `mora.core.billing_get` | read | Subscription and open invoices with payment link; needs `finance.view` |
 | `mora.core.plugins_list` | read | GPT plugins registered for the agency |

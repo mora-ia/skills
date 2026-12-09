@@ -13,7 +13,7 @@ Open standard: [Agent Skills](https://agentskills.io/specification).
 | Transport | MCP Streamable HTTP |
 | Auth | OAuth 2.1 + PKCE (S256), dynamic client registration, scope `mcp` |
 | OAuth discovery | `https://api.mora.mobi/.well-known/oauth-protected-resource` |
-| Setup in the webapp | `https://app.mora.mobi/connections/claude` · `/connections/chatgpt` · `/connections/mcp` (other hosts) |
+| Setup in the webapp | `https://app.mora.mobi/connections/claude` · `/connections/chatgpt` · `/connections/muse` · `/connections/mcp` (other hosts) |
 
 Details, tool-name aliases, error codes, and permissions: [`mora-core/references/mcp.md`](skills/mora-core/references/mcp.md).
 

@@ -2,6 +2,23 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [2.1.0] - 2026-12-09
+
+### Added
+
+- Meta AI (Muse) connection route `/connections/muse` in every "Before you start" and in `mora-core` 1.2.0.
+- `mora-core` 1.2.0: one agency per connection, permissions checked on every call, session renewal; error codes `idempotency_key_required`, `idempotency_conflict`, `trial_expired` / `billing_payment_due`, `page_revision_conflict`.
+- `site` 1.1.0: locked and legal pages are refused; plain text 1–2000 characters, no HTML or links, up to 50 per call; a revision conflict saves nothing.
+- Catalog carries each tool's input `params` (from the live `tools/list`) and an allowlist of response `fields`; lint fails on a camelCase name that is not a known input, or that belongs to a different tool than the one on the same line.
+- `npm run check:catalog` accepts a saved `tools/list` (JSON or SSE) and compares params too; new `tests/catalog-sync.test.mjs` and lint regressions for params.
+
+### Fixed
+
+- `visits` 2.1.0: Mora tools return no timezone; the skill proposes Brasília time (UTC−03:00) and confirms instead of reading it from `profile_get`.
+- `mora-core`: the portal-import approval step takes no idempotency key (the only write without one).
+- `profile` 2.0.1: `profile_get` row lists what the tool actually returns.
+- Patch bumps for the Muse route: `leads` 1.1.1, `properties` 1.1.1, `meta` 2.0.1, `reports` 1.0.1.
+
 ## [2.0.0] - 2026-12-09
 
 ### Breaking

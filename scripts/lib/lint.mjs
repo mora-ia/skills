@@ -11,6 +11,7 @@ export const MAX_DESCRIPTION = 1024;
 export const DOMAIN_SECTIONS = ["Before you start", "Tools", "Workflow", "Rules", "Output", "Related skills"];
 export const PUBLIC_ENDPOINT = "https://api.mora.mobi/v1/mcp";
 const TOOL_RE = /mora\.core\.[a-z0-9_]+/g;
+const CAMEL_RE = /`([a-z]+[A-Z][A-Za-z0-9]*)(?=`|:)/g;
 
 // This repo is public: no secrets, internal service names, internal hosts/ports, or private auth headers.
 export const SECRET_PATTERNS = [
@@ -73,7 +74,11 @@ export async function lint(root) {
   const errors = [];
   const fail = (scope, msg) => errors.push(`${scope}: ${msg}`);
   const skillsRoot = join(root, "skills");
-  const catalog = JSON.parse(await readFile(join(root, "catalog/tools.json"), "utf8")).tools;
+  const catalogDoc = JSON.parse(await readFile(join(root, "catalog/tools.json"), "utf8"));
+  const catalog = catalogDoc.tools;
+  const fields = new Set(catalogDoc.fields ?? []);
+  const allParams = new Set(Object.values(catalog).flatMap((t) => t.params ?? []));
+  const byShort = new Map(Object.keys(catalog).map((id) => [id.split(".").pop(), id]));
   const dirs = (await readdir(skillsRoot, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();
   const referenced = new Set();
 
@@ -112,6 +117,20 @@ export async function lint(root) {
       const rel = posix(relative(root, file));
       const text = await readFile(file, "utf8");
       text.split("\n").forEach((line, i) => {
+        // Inputs: a camelCase name must be a live MCP param or a known response field. On a line that
+        // names exactly one tool, it must be that tool's param (catches renamed or misattributed params).
+        const named = new Set(line.match(TOOL_RE) ?? []);
+        for (const [, s] of line.matchAll(/`([a-z0-9_]+)`/g)) if (s.includes("_") && byShort.has(s)) named.add(byShort.get(s));
+        for (const [, token] of line.matchAll(CAMEL_RE)) {
+          if (fields.has(token)) continue;
+          if (!allParams.has(token)) fail(name, `unknown param or field \`${token}\` in ${rel}:${i + 1}`);
+          else if (named.size === 1) {
+            const only = [...named][0];
+            if (catalog[only]?.params && !catalog[only].params.includes(token)) {
+              fail(name, `\`${token}\` is not an input of ${only} in ${rel}:${i + 1}`);
+            }
+          }
+        }
         for (const id of line.match(TOOL_RE) ?? []) {
           referenced.add(id);
           if (!catalog[id]) fail(name, `unknown tool ${id} in ${rel}:${i + 1}`);
@@ -153,6 +172,7 @@ export async function lint(root) {
   for (const [id, t] of Object.entries(catalog)) {
     if (!dirs.includes(t.owner)) fail("catalog", `${id} owner "${t.owner}" is not a skill`);
     if (!["read", "write"].includes(t.kind)) fail("catalog", `${id} kind must be read or write`);
+    if (!Array.isArray(t.params)) fail("catalog", `${id} needs params (input names from tools/list)`);
     if (!t.reserved && !referenced.has(id)) fail("catalog", `${id} is not documented in any skill`);
   }
 

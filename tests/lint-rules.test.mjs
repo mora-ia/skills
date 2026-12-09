@@ -28,7 +28,7 @@ test("description over 1024 chars", () =>
   expectError((fx) => fx.edit(S, "description: >\n", `description: >\n  ${"x".repeat(1100)}\n`), /description is \d+ chars/));
 
 test("non-semver version", () =>
-  expectError((fx) => fx.edit(S, /version: "[\d.]+"/.exec("") ? "" : 'version: "2.0.0"', 'version: "2.0"'), /semver/));
+  expectError(async (fx) => fx.write(S, (await fx.read(S)).replace(/version: "[\d.]+"/, 'version: "2.0"')), /semver/));
 
 test("missing public endpoint in compatibility", () =>
   expectError((fx) => fx.edit(S, "compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp", "compatibility: Requires Mora MCP"), /compatibility must name/));
@@ -90,3 +90,30 @@ for (const [label, [text, re]] of Object.entries(probes)) {
   test(`public safety blocks ${label}`, () =>
     expectError((fx) => fx.write("NOTES.md", `${text}\n`), re));
 }
+
+// Params: skills name only inputs the live MCP schema accepts (catalog/tools.json → params).
+const C = "catalog/tools.json";
+
+test("unknown camelCase param in a skill", () =>
+  expectError((fx) => fx.edit("skills/properties/references/tools.md", "`imageUrl`", "`photoUrl`"), /unknown param or field `photoUrl`/));
+
+test("param named on the wrong tool", () =>
+  expectError((fx) => fx.edit("skills/properties/references/tools.md", "| `mora.core.property_photo_from_url` | `propertyId`, `imageUrl`", "| `mora.core.property_photo_from_url` | `propertyId`, `expectedRevision`"),
+    /`expectedRevision` is not an input of mora\.core\.property_photo_from_url/));
+
+test("renamed param in key: value form", () =>
+  expectError((fx) => fx.edit("skills/visits/references/examples.md", "`scheduledAt: ", "`scheduledFor: "), /unknown param or field `scheduledFor`/));
+
+test("response field outside the fields allowlist", () =>
+  expectError(async (fx) => {
+    const doc = JSON.parse(await fx.read(C));
+    doc.fields = doc.fields.filter((f) => f !== "targetDays");
+    await fx.write(C, JSON.stringify(doc));
+  }, /unknown param or field `targetDays`/));
+
+test("catalog tool without params", () =>
+  expectError(async (fx) => {
+    const doc = JSON.parse(await fx.read(C));
+    delete doc.tools["mora.core.lead_get"].params;
+    await fx.write(C, JSON.stringify(doc));
+  }, /mora\.core\.lead_get needs params/));
