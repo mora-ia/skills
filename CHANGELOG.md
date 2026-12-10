@@ -2,6 +2,13 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.5.0] - 2026-12-10
+
+### Added
+
+- Mora icon for Claude and ChatGPT. Claude: `.claude-plugin/plugin.json` (new plugin manifest) points to `assets/icon.png` (512 px), read by the plugin directory listing. ChatGPT/Codex: every skill's `agents/openai.yaml` has `icon_small` (128 px), `icon_large` (512 px), and `brand_color`, with the files in `skills/<name>/assets/`. All skills bumped (patch).
+- The marketplace entry no longer lists the skills: `skills/` is discovered automatically, and `plugin.json` is the plugin manifest. `tests/marketplace.test.mjs` checks the versions, the icons, and that the entry declares no component fields.
+
 ## [3.4.0] - 2026-12-10
 
 ### Added

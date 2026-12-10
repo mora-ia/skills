@@ -11,7 +11,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: crm
-  version: "2.2.0"
+  version: "2.2.1"
 ---
 
 # Mora visits

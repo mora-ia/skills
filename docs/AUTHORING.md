@@ -91,7 +91,7 @@ Every relevant change ships with a version bump. `npm run check:versions` (part 
 - anything under `skills/`, `catalog/`, or `scripts/` changed and `package.json` `version` did not increase;
 - `CHANGELOG.md` has no `## [<package version>]` entry.
 
-`.claude-plugin/marketplace.json` publishes the repo as a Claude plugin marketplace (plugin **mora**). Its `metadata.version` and the plugin `version` must equal `package.json` `version`, and its `skills` list must name every folder in `skills/`; `tests/marketplace.test.mjs` enforces both.
+`.claude-plugin/marketplace.json` publishes the repo as a Claude plugin marketplace (plugin **mora**); `.claude-plugin/plugin.json` is the plugin manifest, with the icon `assets/icon.png`. Skills in `skills/` are discovered automatically, so the marketplace entry declares no component fields. Both versions must equal `package.json` `version`. A new skill also needs `agents/openai.yaml` icons in its `assets/` folder (copy them from an existing skill). `tests/marketplace.test.mjs` enforces all of this.
 
 Semver for skills and the package: **patch** for wording or examples, **minor** for new tools, steps, or skills, **major** for removed tools or changed behavior (an agent following the old version would now do something wrong). Docs-only changes (`README.md`, `docs/`) need no bump.
 

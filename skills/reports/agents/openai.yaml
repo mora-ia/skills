@@ -2,6 +2,9 @@ interface:
   display_name: "Mora Reports"
   short_description: "Sales, funnel, site, and campaign reports"
   default_prompt: "Como foram minhas vendas este mês?"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#000000"
 
 policy:
   allow_implicit_invocation: true

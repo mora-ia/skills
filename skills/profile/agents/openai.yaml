@@ -2,6 +2,9 @@ interface:
   display_name: "Mora Profile"
   short_description: "Account, permissions, credits, invoices"
   default_prompt: "Quantos créditos de IA eu ainda tenho?"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#000000"
 
 policy:
   allow_implicit_invocation: true

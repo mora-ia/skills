@@ -2,6 +2,9 @@ interface:
   display_name: "Mora Leads"
   short_description: "Lead funnel, stages, interactions, replies"
   default_prompt: "Quais leads precisam de atenção hoje?"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#000000"
 
 policy:
   allow_implicit_invocation: true

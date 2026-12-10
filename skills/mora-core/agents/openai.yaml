@@ -2,6 +2,9 @@ interface:
   display_name: "Mora Core"
   short_description: "Mora MCP connection, rules, and errors"
   default_prompt: "Minha conexão com a Mora está funcionando?"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#000000"
 
 policy:
   allow_implicit_invocation: true

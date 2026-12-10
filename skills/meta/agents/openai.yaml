@@ -2,6 +2,9 @@ interface:
   display_name: "Mora Meta"
   short_description: "List and create paused Meta campaigns"
   default_prompt: "Quais campanhas eu tenho no Meta?"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#000000"
 
 policy:
   allow_implicit_invocation: true
