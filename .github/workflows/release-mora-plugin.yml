@@ -1,0 +1,109 @@
+name: Empacotar plugin MORA IA
+
+# Gera o ZIP do plugin para o ChatGPT/Codex a partir de uma tag plugin-vX.Y.Z.
+# A publicação no ChatGPT continua manual: baixe o ZIP em Actions → Artifacts.
+on:
+  push:
+    tags:
+      - 'plugin-v*'
+
+# Least privilege: este job só lê o repositório.
+permissions:
+  contents: read
+
+concurrency:
+  group: release-mora-plugin-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions fixadas por SHA (tags podem ser movidas), como em validate.yml.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Validar skills
+        run: |
+          npm ci --ignore-scripts
+          npm run validate
+          npm test
+
+      - name: Montar e conferir o ZIP
+        id: package
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          if not re.fullmatch(r"plugin-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", tag):
+              raise SystemExit("Use uma tag no formato plugin-v1.1.2.")
+          version = tag.removeprefix("plugin-v")
+
+          manifest_path = Path(".codex-plugin/plugin.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          manifest["version"] = version
+          if manifest.get("skills") not in ("./skills", "./skills/"):
+              raise SystemExit('O manifesto deve apontar skills para "./skills".')
+
+          skills = Path("skills")
+          if not (skills / "mora-core" / "SKILL.md").is_file():
+              raise SystemExit("Arquivo obrigatório ausente: skills/mora-core/SKILL.md.")
+          files = {path for path in skills.rglob("*") if path.is_file()}
+
+          interface = manifest["interface"]
+          for field in ("logo", "composerIcon", "logoDark", "composerIconDark"):
+              reference = interface.get(field)
+              if reference:
+                  path = Path(reference)
+                  if not reference.startswith("./") or ".." in path.parts or not path.is_file():
+                      raise SystemExit(f"Arquivo de {field} inválido ou ausente: {reference}")
+                  files.add(path)
+
+          app_reference = manifest.get("apps")
+          if app_reference and app_reference != "./.app.json":
+              raise SystemExit('O vínculo do app deve apontar para "./.app.json".')
+          app = Path(".app.json")
+          if app_reference and app.is_file():
+              json.loads(app.read_text(encoding="utf-8"))
+              files.add(app)
+
+          kind = "update" if app_reference and app not in files else "package"
+          archive = Path("dist") / f"MORA-IA-{version}-{kind}.zip"
+          archive.parent.mkdir(exist_ok=True)
+          manifest_entry = manifest_path.as_posix()
+          with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
+              bundle.writestr(manifest_entry, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+              for path in sorted(files):
+                  bundle.write(path, path.as_posix())
+
+          with ZipFile(archive) as bundle:
+              expected = {manifest_entry} | {path.as_posix() for path in files}
+              if set(bundle.namelist()) != expected or bundle.testzip() is not None:
+                  raise SystemExit("O ZIP não contém todos os arquivos esperados.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"path={archive.as_posix()}", file=output)
+              print(f"name={archive.stem}", file=output)
+          if kind == "update":
+              print("ZIP incremental gerado. Use a atualização incremental de um plugin com app já vinculado.")
+          PY
+
+      - name: Disponibilizar ZIP da versão
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: ${{ steps.package.outputs.path }}
+          if-no-files-found: error

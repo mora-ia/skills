@@ -1,0 +1,31 @@
+{
+  "name": "mora-ia",
+  "version": "3.7.0",
+  "description": "Skills da Mora, o CRM das imobiliárias brasileiras: leads, imóveis e empreendimentos, visitas, campanhas no Meta, relatórios, textos do site e conta. Respostas em português simples, com confirmação antes de qualquer mudança.",
+  "author": {
+    "name": "Mora",
+    "url": "https://github.com/mora-ia"
+  },
+  "homepage": "https://github.com/mora-ia/skills",
+  "repository": "https://github.com/mora-ia/skills",
+  "license": "Apache-2.0",
+  "keywords": ["mora", "crm", "imobiliaria", "imoveis", "leads"],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "MORA IA",
+    "shortDescription": "CRM imobiliário da Mora",
+    "longDescription": "Use os dados da sua imobiliária na Mora direto na conversa: veja e atualize leads, cadastre e edite imóveis com o link público sempre à mão, agende visitas, acompanhe campanhas no Meta e relatórios, e ajuste os textos do site. O assistente confirma antes de qualquer mudança e responde sem termos técnicos.",
+    "developerName": "Mora",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Quais leads precisam de atenção hoje?",
+      "Quero cadastrar um imóvel novo",
+      "Monte um comparativo de imóveis para um cliente"
+    ],
+    "brandColor": "#000000",
+    "composerIcon": "./assets/mora-icon.png",
+    "logo": "./assets/mora-icon.png"
+  }
+}

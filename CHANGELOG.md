@@ -2,6 +2,14 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.7.0] - 2026-12-10
+
+### Added
+
+- ChatGPT/Codex plugin **MORA IA**: `.codex-plugin/plugin.json` (skills `./skills/`, app link `./.app.json`, icon `assets/mora-icon.png`, plain Portuguese listing texts, three starter prompts).
+- `.github/workflows/release-mora-plugin.yml`: a `plugin-vX.Y.Z` tag validates the skills, sets that version in the manifest, and builds `MORA-IA-X.Y.Z-update.zip` (or `-package.zip` when `.app.json` is in the repo) as an Actions artifact. Actions pinned by SHA, read-only permissions. Publishing in ChatGPT stays manual.
+- `tests/codex-plugin.test.mjs`: manifest limits, icons, version equal to the package, and pinned actions. `dist/` ignored.
+
 ## [3.6.0] - 2026-12-10
 
 ### Added
