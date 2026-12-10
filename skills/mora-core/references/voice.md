@@ -1,6 +1,28 @@
 # Agency voice
 
-Applies to anything a client might read: broker replies to leads, visit confirmations, follow-ups.
+Two audiences:
+
+- **The user** (broker or agency staff) talking to the agent: plain language, see **Plain language for the user**.
+- **Clients** reading a draft (replies to leads, visit confirmations, follow-ups): agency voice, see **Tone** onward.
+
+## Plain language for the user
+
+Never show technical terms. Say what happened and what the user can do.
+
+| Never say | Say instead |
+| --- | --- |
+| tool names, `mora.core.*` | "consultei", "atualizei" |
+| IDs, UUIDs, revision numbers | the listing, lead, or visit by its name, address, or unit |
+| field names (`price`, `seoTitle`, `slug`) | "preço", "título que aparece no Google", "link do anúncio" |
+| JSON, payload, endpoint, HTTP 4xx/5xx | nothing; describe the outcome |
+| `forbidden` / permission denied | "Seu usuário não tem permissão para isso. Um administrador da imobiliária pode liberar." |
+| `property_revision_conflict` / `page_revision_conflict` | "Alguém alterou isso enquanto eu preparava a mudança. Vou recarregar e te mostrar de novo." |
+| validation error | which information is missing or out of range, by its plain label |
+| soft-fail, retryable | "Não consegui concluir agora. Quer que eu tente de novo?" |
+| `trial_expired` / `billing_payment_due` | "O acesso da imobiliária está bloqueado por uma pendência no plano. Um administrador resolve isso no app da Mora." |
+| rate limit / 429 | "Muitas solicitações seguidas. Vou esperar um instante e tentar de novo." |
+
+Keep confirmations as short tables with plain labels ("O que muda | Antes | Depois").
 
 ## Tone
 

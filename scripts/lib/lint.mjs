@@ -77,6 +77,8 @@ export async function lint(root) {
   const catalogDoc = JSON.parse(await readFile(join(root, "catalog/tools.json"), "utf8"));
   const catalog = catalogDoc.tools;
   const fields = new Set(catalogDoc.fields ?? []);
+  // Keys of the bodies sent inside `bodyJson` (PropertyBody, DevelopmentBody): valid names, never tool params.
+  const bodyFields = new Set(Object.values(catalogDoc.bodyFields ?? {}).flat());
   const allParams = new Set(Object.values(catalog).flatMap((t) => t.params ?? []));
   const byShort = new Map(Object.keys(catalog).map((id) => [id.split(".").pop(), id]));
   const dirs = (await readdir(skillsRoot, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();
@@ -122,7 +124,7 @@ export async function lint(root) {
         const named = new Set(line.match(TOOL_RE) ?? []);
         for (const [, s] of line.matchAll(/`([a-z0-9_]+)`/g)) if (s.includes("_") && byShort.has(s)) named.add(byShort.get(s));
         for (const [, token] of line.matchAll(CAMEL_RE)) {
-          if (fields.has(token)) continue;
+          if (fields.has(token) || bodyFields.has(token)) continue;
           if (!allParams.has(token)) fail(name, `unknown param or field \`${token}\` in ${rel}:${i + 1}`);
           else if (named.size === 1) {
             const only = [...named][0];

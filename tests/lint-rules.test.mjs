@@ -98,7 +98,7 @@ test("unknown camelCase param in a skill", () =>
   expectError((fx) => fx.edit("skills/properties/references/tools.md", "`imageUrl`", "`photoUrl`"), /unknown param or field `photoUrl`/));
 
 test("param named on the wrong tool", () =>
-  expectError((fx) => fx.edit("skills/properties/references/tools.md", "| `mora.core.property_photo_from_url` | `propertyId`, `imageUrl`", "| `mora.core.property_photo_from_url` | `propertyId`, `expectedRevision`"),
+  expectError((fx) => fx.edit("skills/properties/references/tools.md", "| `mora.core.property_photo_from_url` | Add a photo | `propertyId`, `imageUrl`", "| `mora.core.property_photo_from_url` | Add a photo | `propertyId`, `expectedRevision`"),
     /`expectedRevision` is not an input of mora\.core\.property_photo_from_url/));
 
 test("renamed param in key: value form", () =>

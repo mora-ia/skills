@@ -2,6 +2,30 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.0.0] - 2026-12-09
+
+### Breaking
+
+- `properties` 2.0.0: `property_upsert` and `development_upsert` are for creation only; the skill never uses them on an existing record (both replace the whole record). Existing developments are changed in the Mora app until the server returns the full record.
+
+### Added
+
+- `properties` 2.0.0, rewritten for complete registration and changes:
+  - How developments, units, and standalone listings relate, what a unit inherits, and where each change is made (`references/model.md`).
+  - Every listing and development field with its plain label, limits, and whether it is critical (`references/fields.md`).
+  - Price changes with every dependent value adjusted in one save: promotional price, title, description, price per m², Google texts, highlight, payment conditions; public link never touched; verification after saving; related leads, development text, and ads offered as follow-ups (`references/price-changes.md`).
+  - SEO guidance for listings: Google title and text limits, description structure, keywords, units of the same development (`references/seo.md`).
+  - New listing in seven confirmed steps plus a final review (`references/new-listing.md`).
+  - Explicit list of critical changes, before → after confirmation table, verification step, and the public link in every reply after a change.
+- `mora-core` 1.3.0: every reply to the user in plain language, with a translation table for technical terms and errors.
+- Catalog `bodyFields` (listing and development keys accepted inside `bodyJson`), checked by the lint.
+- `tests/properties.test.mjs` (requirement regressions) and five routing cases for listing requests.
+
+### Known server gaps (skills fall back safely)
+
+- The listing summary does not yet return the public link or the SEO texts; the skill says where to find the link instead.
+- The server can rewrite a listing's link on save when the link equals the title; the skill checks the link after every save and alerts the user.
+
 ## [2.1.0] - 2026-12-09
 
 ### Added

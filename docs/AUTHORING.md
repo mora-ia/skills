@@ -78,7 +78,7 @@ metadata:
 
 ## Adding a tool
 
-1. Add it to `catalog/tools.json` with its `owner` skill, `kind` and `params` (the input names from the server `tools/list`; `reserved: true` if only Mora apps may call it). A response field a skill must name in backticks goes in the top-level `fields` list.
+1. Add it to `catalog/tools.json` with its `owner` skill, `kind` and `params` (the input names from the server `tools/list`; `reserved: true` if only Mora apps may call it). A response field a skill must name in backticks goes in the top-level `fields` list. Keys sent inside `bodyJson` (listing and development fields) go in `bodyFields`, copied from the core contracts.
 2. Add a row to the owner skill's `## Tools` table, plus notes in `references/tools.md` if needed.
 3. If it writes, spends, or schedules, add a confirmation step to the workflow.
 4. Run `npm run validate`.
