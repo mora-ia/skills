@@ -55,6 +55,7 @@ test("mora-core explains connecting: no login for the user, setup on a computer,
   const mcp = await readFile(join(ROOT, "skills/mora-core/references/mcp.md"), "utf8");
   const s = section(mcp, "Connecting from each host");
   for (const host of ["Claude", "ChatGPT", "Muse", "Gemini"]) assert.match(s, new RegExp(`\\| ${host}`));
-  assert.match(s, /developer mode|modo desenvolvedor/);
+  assert.match(s, /chatgpt\.com\/plugins/);
+  assert.match(s, /Add custom MCP server/);
   assert.match(s, /Team and Enterprise/);
 });
