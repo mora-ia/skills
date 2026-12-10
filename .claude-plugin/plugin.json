@@ -1,6 +1,6 @@
 {
   "name": "mora",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "description": "Mora skills: leads, listings and developments, visits, Meta campaigns, reports, website texts, and account, in plain Portuguese with confirmation before changes.",
   "author": {
     "name": "Mora"
@@ -15,5 +15,11 @@
     "real-estate",
     "mcp"
   ],
-  "icon": "./assets/icon.png"
+  "icon": "./assets/icon.png",
+  "mcpServers": {
+    "mora": {
+      "type": "http",
+      "url": "https://api.mora.mobi/v1/mcp"
+    }
+  }
 }

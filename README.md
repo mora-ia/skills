@@ -41,7 +41,7 @@ Install **mora-core** with any domain skill (or the whole repo). Each domain ski
 
 | Host | Where |
 | --- | --- |
-| Claude (marketplace) | Add the marketplace `mora-ia/skills` (or `https://github.com/mora-ia/skills`) and install the **mora** plugin, which brings all eight skills. In Claude Code: `/plugin marketplace add mora-ia/skills`, then `/plugin install mora@mora` |
+| Claude (marketplace) | Add the marketplace `mora-ia/skills` (or `https://github.com/mora-ia/skills`) and install the **mora** plugin, which brings all eight skills and the Mora connector (`https://api.mora.mobi/v1/mcp`; the Mora login opens the first time it is used). In Claude Code: `/plugin marketplace add mora-ia/skills`, then `/plugin install mora@mora` |
 | Claude.ai / Claude Desktop | Settings → Capabilities → Skills → Upload (zip of the skill folder), or the marketplace above |
 | Claude Code | The marketplace above, or `.claude/skills/<name>/` (project) or `~/.claude/skills/<name>/` |
 | ChatGPT / Codex | Skills sidebar, `$skill-installer`, or `.agents/skills/<name>/`. UI metadata: `agents/openai.yaml` |

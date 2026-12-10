@@ -2,6 +2,13 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.6.0] - 2026-12-10
+
+### Added
+
+- The Claude plugin **mora** now includes the Mora connector (`mcpServers.mora`, HTTP, `https://api.mora.mobi/v1/mcp`). Installing the plugin from the marketplace `mora-ia/skills` adds the connector and the eight skills together; the Mora login opens the first time it is used. Tested with an isolated install (`plugin:mora:mora`, needs authentication).
+- `mora-core` minor: the plugin is listed as a way to connect Claude.
+
 ## [3.5.0] - 2026-12-10
 
 ### Added

@@ -29,6 +29,10 @@ test("marketplace, plugin entry, and plugin.json versions match package.json", (
   assert.equal(manifest.version, pkg.version);
 });
 
+test("plugin ships the Mora connector over HTTPS", () => {
+  assert.deepEqual(manifest.mcpServers?.mora, { type: "http", url: "https://api.mora.mobi/v1/mcp" });
+});
+
 test("Claude plugin icon exists", async () => {
   assert.match(manifest.icon, /^\.\/assets\/.+\.png$/);
   assert.ok(await exists(join(ROOT, manifest.icon)));

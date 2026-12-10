@@ -47,6 +47,7 @@ Adding Mora is done once on a computer (below). Reconnecting can happen on the p
 
 | Host | Where the user adds Mora | Notes |
 | --- | --- | --- |
+| Claude (plugin) | Add the marketplace `mora-ia/skills` and install the **mora** plugin: connector and skills together | The Mora login opens the first time Mora is used. Page: `/connections/claude` |
 | Claude | On a computer: claude.ai or Claude Desktop → Configurações → Conectores → Adicionar conector personalizado; paste the Mora address `https://api.mora.mobi/v1/mcp` | Afterwards it works in the mobile app too. On Team and Enterprise plans the account owner adds the connector first. Page: `/connections/claude` |
 | ChatGPT | On a computer: chatgpt.com → Configurações → Apps → Configurações avançadas → modo desenvolvedor → Criar app; paste the Mora address and choose OAuth | On Business and Enterprise an admin enables developer mode first. Some plans allow only lookups, not changes. Page: `/connections/chatgpt` |
 | Muse | Meta AI with Muse Spark → connectors → add a custom connector | Page: `/connections/muse` |
