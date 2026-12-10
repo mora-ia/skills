@@ -41,8 +41,9 @@ Install **mora-core** with any domain skill (or the whole repo). Each domain ski
 
 | Host | Where |
 | --- | --- |
-| Claude.ai / Claude Desktop | Settings → Capabilities → Skills → Upload (zip of the skill folder) |
-| Claude Code | `.claude/skills/<name>/` (project) or `~/.claude/skills/<name>/` |
+| Claude (marketplace) | Add the marketplace `mora-ia/skills` (or `https://github.com/mora-ia/skills`) and install the **mora** plugin, which brings all eight skills. In Claude Code: `/plugin marketplace add mora-ia/skills`, then `/plugin install mora@mora` |
+| Claude.ai / Claude Desktop | Settings → Capabilities → Skills → Upload (zip of the skill folder), or the marketplace above |
+| Claude Code | The marketplace above, or `.claude/skills/<name>/` (project) or `~/.claude/skills/<name>/` |
 | ChatGPT / Codex | Skills sidebar, `$skill-installer`, or `.agents/skills/<name>/`. UI metadata: `agents/openai.yaml` |
 | Gemini | Gemini reads Agent Skills folders. Add the skill folders to the skills directory (see Google's docs for the path) and connect Mora MCP through `/connections/mcp` |
 | Muse (Meta) | Muse reads Agent Skills folders. Add the skill folders to the workspace's skills directory (see Meta's docs for the path) |

@@ -2,6 +2,13 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.4.0] - 2026-12-10
+
+### Added
+
+- Claude plugin marketplace: `.claude-plugin/marketplace.json` publishes the plugin **mora** with all eight skills. Add the marketplace `mora-ia/skills` in Claude (or `/plugin marketplace add mora-ia/skills` in Claude Code) and install `mora@mora`. Validated with `claude plugin validate` and a test install.
+- `tests/marketplace.test.mjs`: the marketplace and plugin versions match the package, and the plugin lists every skill folder.
+
 ## [3.3.0] - 2026-12-10
 
 ### Added
