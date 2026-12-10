@@ -14,6 +14,7 @@ All notable changes to the Mora skills. Versions follow [semver](https://semver.
 - `leads` 1.2.0, `reports` 1.1.0, `visits` (minor), `properties` 2.0.1: shared plain-language section.
 
 - The rule holds in every AI host: Claude, ChatGPT, Gemini, Muse, and any other. Raw error text from a tool is always translated, never pasted.
+- `mora-core`: when a tool error starts with a sentence for the user and ends with a `(code: …)` line (Mora core 0.38 and later), the agent uses the sentence and never repeats the code line.
 - Gemini listed as a supported host (README, `mora-core` compatibility); it connects through `/connections/mcp`.
 
 ### Added

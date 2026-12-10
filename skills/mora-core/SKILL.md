@@ -59,6 +59,8 @@ Every ID, price, area, address, stage, score, date, credit balance, and campaign
 | Soft-fail / HTTP 429 / 5xx | Report as not done; retry once at most, same idempotency key. |
 | Insufficient credits | Tell the user to buy credits in the webapp. Do not retry. |
 
+When a failed tool's text starts with a sentence written for the user and ends with a line starting `(code:`, use the sentence in your own simple words and never repeat the code line; the line is for you. Older servers return the raw code; translate it with the table above.
+
 Codes and the permission table: [references/mcp.md](references/mcp.md).
 
 ## 6. Voice and language
