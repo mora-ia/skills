@@ -35,6 +35,16 @@ If tools are missing or a call fails with an auth error, stop and send the user 
 
 Tell the user these steps in plain words, and give the matching webapp page. The Mora login opens by itself during the setup: sign in, choose the agency, tap **Permitir**.
 
+### What the user sees
+
+1. The host opens a Mora window (on the phone, a browser inside the host's app).
+2. Without a Mora session, the Mora login comes first: e-mail, Google, or Apple. After it, Mora returns to the authorization screen by itself.
+3. **Autorizar acesso**: the AI's logo (Claude, ChatGPT, or Muse) linked to the Mora logo, the agency, what the assistant will be able to do with the user's access, and the account the user signed in with.
+4. With more than one agency, the user picks one. Only agencies where the user can use AI are listed.
+5. **Permitir** sends the user straight back to the host, which finishes the connection; **Negar** goes back without connecting. There is no "continue" step.
+
+Adding Mora is done once on a computer (below). Reconnecting can happen on the phone: the same screen opens inside the host's app.
+
 | Host | Where the user adds Mora | Notes |
 | --- | --- | --- |
 | Claude | On a computer: claude.ai or Claude Desktop → Configurações → Conectores → Adicionar conector personalizado; paste the Mora address `https://api.mora.mobi/v1/mcp` | Afterwards it works in the mobile app too. On Team and Enterprise plans the account owner adds the connector first. Page: `/connections/claude` |
@@ -45,6 +55,8 @@ Tell the user these steps in plain words, and give the matching webapp page. The
 When something fails:
 
 - The host says it could not connect: the login did not finish. Connect again and tap **Permitir**.
+- The Mora screen says the request expired, or Mora's home page opened instead of **Autorizar acesso**: the connection request is no longer valid. Start the connection again from the host.
+- The screen says the user cannot use AI in any agency: an agency admin grants AI access, then the user connects again.
 - Mora stopped answering after some days: the connection expired. Reconnect Mora in the host's settings.
 - "No access": the user cannot use AI in this agency, or the plan has a pending issue. An agency admin solves it.
 - A tool is missing or refused: the user lacks that permission. Name the access in plain words (permission table below).
@@ -60,6 +72,7 @@ When something fails:
 | `/connections/muse` | Connect Muse (Meta) |
 | `/connections/mcp` | Connect any other MCP host (Gemini, Cursor, …) |
 | `/connections/meta` | Link the Meta ad account |
+| `/oauth/mcp/consent` | Authorization screen (**Autorizar acesso**). Opened only by the host during the connection; never send the user a link to it |
 
 ### Tool names
 
