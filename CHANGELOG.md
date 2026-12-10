@@ -2,6 +2,12 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.9.0] - 2026-12-10
+
+### Changed
+
+- `mora-core` minor: ChatGPT moved custom MCP servers to chatgpt.com/plugins → + → Add custom MCP server (OAuth, Create as a plugin, web only, no developer mode). The old path (Configurações → Apps → Criar app) no longer shows. On Business/Enterprise the "Create plugins with MCPs" permission is needed.
+
 ## [3.8.0] - 2026-12-10
 
 ### Changed
