@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Agent Skills for Mora, the CRM for Brazilian real-estate agencies. Use with the Mora connector (https://api.mora.mobi/v1/mcp).",
-    "version": "3.7.0"
+    "version": "3.8.0"
   },
   "plugins": [
     {
       "name": "mora",
       "source": "./",
       "description": "Mora skills: leads, listings and developments, visits, Meta campaigns, reports, website texts, and account, in plain Portuguese with confirmation before changes.",
-      "version": "3.7.0",
+      "version": "3.8.0",
       "author": {
         "name": "Mora"
       },

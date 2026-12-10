@@ -2,6 +2,12 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.8.0] - 2026-12-10
+
+### Changed
+
+- `mora-core` minor: Gemini has its own page, `/connections/gemini`, with the steps (gemini.google.com → Configurações → Conectores → + Personalizado, client ID and secret blank). The **Autorizar acesso** screen shows the Gemini logo. `/connections/mcp` stays for other hosts.
+
 ## [3.7.0] - 2026-12-10
 
 ### Added

@@ -39,7 +39,7 @@ Tell the user these steps in plain words, and give the matching webapp page. The
 
 1. The host opens a Mora window (on the phone, a browser inside the host's app).
 2. Without a Mora session, the Mora login comes first: e-mail, Google, or Apple. After it, Mora returns to the authorization screen by itself.
-3. **Autorizar acesso**: the AI's logo (Claude, ChatGPT, or Muse) linked to the Mora logo, the agency, what the assistant will be able to do with the user's access, and the account the user signed in with.
+3. **Autorizar acesso**: the AI's logo (Claude, ChatGPT, Muse, or Gemini) linked to the Mora logo, the agency, what the assistant will be able to do with the user's access, and the account the user signed in with.
 4. With more than one agency, the user picks one. Only agencies where the user can use AI are listed.
 5. **Permitir** sends the user straight back to the host, which finishes the connection; **Negar** goes back without connecting. There is no "continue" step.
 
@@ -51,7 +51,8 @@ Adding Mora is done once on a computer (below). Reconnecting can happen on the p
 | Claude | On a computer: claude.ai or Claude Desktop → Configurações → Conectores → Adicionar conector personalizado; paste the Mora address `https://api.mora.mobi/v1/mcp` | Afterwards it works in the mobile app too. On Team and Enterprise plans the account owner adds the connector first. Page: `/connections/claude` |
 | ChatGPT | On a computer: chatgpt.com → Configurações → Apps → Configurações avançadas → modo desenvolvedor → Criar app; paste the Mora address and choose OAuth | On Business and Enterprise an admin enables developer mode first. Some plans allow only lookups, not changes. Page: `/connections/chatgpt` |
 | Muse | Meta AI with Muse Spark → connectors → add a custom connector | Page: `/connections/muse` |
-| Gemini and others | The host's MCP or connector settings | Page: `/connections/mcp` |
+| Gemini | On a computer: gemini.google.com → Configurações → Conectores → + Personalizado; name Mora, paste the Mora address, leave client ID and secret blank | Afterwards it works in the mobile app too. Page: `/connections/gemini` |
+| Others | The host's MCP or connector settings | Page: `/connections/mcp` |
 
 When something fails:
 
@@ -71,7 +72,8 @@ When something fails:
 | `/connections/claude` | Connect Claude |
 | `/connections/chatgpt` | Connect ChatGPT / Codex |
 | `/connections/muse` | Connect Muse (Meta) |
-| `/connections/mcp` | Connect any other MCP host (Gemini, Cursor, …) |
+| `/connections/gemini` | Connect Gemini (Google) |
+| `/connections/mcp` | Connect any other MCP host (Cursor, …) |
 | `/connections/meta` | Link the Meta ad account |
 | `/oauth/mcp/consent` | Authorization screen (**Autorizar acesso**). Opened only by the host during the connection; never send the user a link to it |
 
