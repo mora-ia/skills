@@ -13,7 +13,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: platform
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Mora core
@@ -26,10 +26,10 @@ Mora is a CRM for Brazilian real-estate agencies (imobiliárias). Its data (lead
 
 - Endpoint: `https://api.mora.mobi/v1/mcp`, HTTPS on port 443, MCP Streamable HTTP.
 - Auth: OAuth 2.1 with PKCE, run by the AI host. Never ask for, store, or print a token.
-- If no Mora tools are available or auth fails, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp` (Gemini and other hosts). Do not answer from memory.
+- If no Mora tools are available or auth fails, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, `/connections/gemini`, or `/connections/mcp` (other hosts). Do not answer from memory.
 - You cannot open the Mora login or connect for the user. The host opens it when the user adds Mora: they sign in (e-mail, Google, or Apple), see the **Autorizar acesso** screen with the AI's logo next to Mora, choose the agency, and tap **Permitir**. The window closes by itself and the user is back in the conversation; there is no other step. Never ask for their Mora password, a code, or a token.
 - If the host asks to reconnect on the phone, the same Mora screen opens inside the host's app and works the same way.
-- Adding Mora is done once, on a computer, in the host's settings (Claude: Configurações → Conectores; ChatGPT: Configurações → Apps, with developer mode). After that it also works on the phone. In Claude, installing the **mora** plugin from the marketplace `mora-ia/skills` adds the connector and the skills together. Steps per host: **Connecting from each host** in [references/mcp.md](references/mcp.md).
+- Adding Mora is done once, on a computer, in the host's settings (Claude: Configurações → Conectores; ChatGPT: Configurações → Apps, with developer mode; Gemini: gemini.google.com → Configurações → Conectores). After that it also works on the phone. In Claude, installing the **mora** plugin from the marketplace `mora-ia/skills` adds the connector and the skills together. Steps per host: **Connecting from each host** in [references/mcp.md](references/mcp.md).
 - The connection acts on one agency, the one chosen at consent. To work on another agency, the user reconnects. Permissions are checked on every call, so a change made by an admin applies on the next call.
 
 Full connection details and aliases: [references/mcp.md](references/mcp.md).
