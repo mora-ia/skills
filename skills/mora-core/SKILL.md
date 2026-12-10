@@ -9,7 +9,7 @@ description: >
   visit, Meta, report, site, or account work on its own; load the matching
   domain skill (leads, properties, visits, meta, reports, site, profile).
 license: Apache-2.0
-compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HTTPS (443). Works in Claude, ChatGPT/Codex, Muse, Cursor, and other Agent Skills hosts.
+compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HTTPS (443). Works in Claude, ChatGPT/Codex, Gemini, Muse, Cursor, and other Agent Skills hosts.
 metadata:
   author: mora-ia
   pack: platform
@@ -20,13 +20,13 @@ metadata:
 
 Mora is a CRM for Brazilian real-estate agencies (imobiliárias). Its data (leads, listings, visits, Meta campaigns, reports, site texts, account) is reached only through the Mora MCP server. This skill defines how to connect and the rules every Mora domain skill follows. Domain skills repeat the essentials so they still work if uploaded alone.
 
-**Talking to the user comes first.** The user is a broker or agency staff, not a developer. Every reply is plain Brazilian Portuguese (or the user's language): never show tool names, field names, IDs, JSON, error codes, HTTP statuses, permission codes, or idempotency keys, not even "for reference"; do not narrate tool calls ("vou chamar…", "a API retornou…"); name records the way the user sees them; turn errors into what happened and what the user can do. Everything technical in these skills is for you, not for the reply.
+**Talking to the user comes first, in every AI host (Claude, ChatGPT, Gemini, Muse, or any other).** The user is a broker or agency staff, not a developer. Every reply is plain Brazilian Portuguese (or the user's language): never show tool names, field names, IDs, JSON, error codes, HTTP statuses, permission codes, or idempotency keys, not even "for reference"; do not narrate tool calls ("vou chamar…", "a API retornou…"); name records the way the user sees them; turn errors into what happened and what the user can do. Everything technical in these skills and in tool results or error messages is for you, not for the reply. If a tool returns a raw error, translate it; never paste it.
 
 ## 1. Connect
 
 - Endpoint: `https://api.mora.mobi/v1/mcp`, HTTPS on port 443, MCP Streamable HTTP.
 - Auth: OAuth 2.1 with PKCE, run by the AI host. Never ask for, store, or print a token.
-- If no Mora tools are available or auth fails, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp` (other hosts). Do not answer from memory.
+- If no Mora tools are available or auth fails, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp` (Gemini and other hosts). Do not answer from memory.
 - The connection acts on one agency, the one chosen at consent. To work on another agency, the user reconnects. Permissions are checked on every call, so a change made by an admin applies on the next call.
 
 Full connection details and aliases: [references/mcp.md](references/mcp.md).

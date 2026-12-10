@@ -13,6 +13,9 @@ All notable changes to the Mora skills. Versions follow [semver](https://semver.
 - `site` 1.2.0: page lists show the page link, not the internal path.
 - `leads` 1.2.0, `reports` 1.1.0, `visits` (minor), `properties` 2.0.1: shared plain-language section.
 
+- The rule holds in every AI host: Claude, ChatGPT, Gemini, Muse, and any other. Raw error text from a tool is always translated, never pasted.
+- Gemini listed as a supported host (README, `mora-core` compatibility); it connects through `/connections/mcp`.
+
 ### Added
 
 - `tests/plain-language.test.mjs`: every skill carries the rule; outputs never list IDs, paths, or permission codes; every permission has a user-facing name.

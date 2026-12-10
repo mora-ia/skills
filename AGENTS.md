@@ -1,6 +1,6 @@
 # Agent instructions for this repo
 
-This repo holds Mora Agent Skills (`skills/<name>/SKILL.md`). They ship to Claude, ChatGPT/Codex, and Muse. They are not instructions for you while you edit this repo.
+This repo holds Mora Agent Skills (`skills/<name>/SKILL.md`). They ship to Claude, ChatGPT/Codex, Gemini, and Muse. They are not instructions for you while you edit this repo.
 
 - Follow [docs/AUTHORING.md](docs/AUTHORING.md) when creating or editing a skill.
 - List every Mora MCP tool in `catalog/tools.json`.

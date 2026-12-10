@@ -1,6 +1,6 @@
 # Mora Skills
 
-Agent Skills for **Claude**, **ChatGPT / Codex**, **Muse (Meta)**, and other Agent Skills hosts, paired with the Mora MCP server.
+Agent Skills for **Claude**, **ChatGPT / Codex**, **Gemini**, **Muse (Meta)**, and other Agent Skills hosts, paired with the Mora MCP server.
 
 Open standard: [Agent Skills](https://agentskills.io/specification).
 
@@ -13,7 +13,7 @@ Open standard: [Agent Skills](https://agentskills.io/specification).
 | Transport | MCP Streamable HTTP |
 | Auth | OAuth 2.1 + PKCE (S256), dynamic client registration, scope `mcp` |
 | OAuth discovery | `https://api.mora.mobi/.well-known/oauth-protected-resource` |
-| Setup in the webapp | `https://app.mora.mobi/connections/claude` · `/connections/chatgpt` · `/connections/muse` · `/connections/mcp` (other hosts) |
+| Setup in the webapp | `https://app.mora.mobi/connections/claude` · `/connections/chatgpt` · `/connections/muse` · `/connections/mcp` (Gemini and other hosts) |
 
 Details, tool-name aliases, error codes, and permissions: [`mora-core/references/mcp.md`](skills/mora-core/references/mcp.md).
 
@@ -43,6 +43,7 @@ Install **mora-core** with any domain skill (or the whole repo). Each domain ski
 | Claude.ai / Claude Desktop | Settings → Capabilities → Skills → Upload (zip of the skill folder) |
 | Claude Code | `.claude/skills/<name>/` (project) or `~/.claude/skills/<name>/` |
 | ChatGPT / Codex | Skills sidebar, `$skill-installer`, or `.agents/skills/<name>/`. UI metadata: `agents/openai.yaml` |
+| Gemini | Gemini reads Agent Skills folders. Add the skill folders to the skills directory (see Google's docs for the path) and connect Mora MCP through `/connections/mcp` |
 | Muse (Meta) | Muse reads Agent Skills folders. Add the skill folders to the workspace's skills directory (see Meta's docs for the path) |
 | Others (Cursor, etc.) | Any host that supports the Agent Skills format |
 

@@ -17,13 +17,15 @@ test("mora-core states the plain-language rule before anything else", async () =
   const rule = body.indexOf("Talking to the user comes first");
   assert.ok(rule > 0, "rule missing");
   assert.ok(rule < body.indexOf("## 1. Connect"), "rule must come before the first section");
+  assert.match(body, /comes first, in every AI host \(Claude, ChatGPT, Gemini, Muse, or any other\)/);
+  assert.match(body, /raw error, translate it; never paste it/);
 });
 
 for (const n of names.filter((n) => n !== "mora-core")) {
   test(`${n}: has its own plain-language section`, async () => {
     const s = section((await load(n)).body, "Talking to the user");
     assert.ok(s, "missing '## Talking to the user'");
-    for (const term of [/tool names/, /field names/, /IDs/, /error codes/, /permission codes/, /narrate tool calls/]) {
+    for (const term of [/tool names/, /field names/, /IDs/, /error codes/, /permission codes/, /narrate tool calls/, /every AI host \(Claude, ChatGPT, Gemini, Muse/]) {
       assert.match(s, term);
     }
   });

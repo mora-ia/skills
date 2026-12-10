@@ -39,7 +39,7 @@ If tools are missing or a call fails with an auth error, stop and send the user 
 | `/connections/claude` | Connect Claude |
 | `/connections/chatgpt` | Connect ChatGPT / Codex |
 | `/connections/muse` | Connect Muse (Meta) |
-| `/connections/mcp` | Connect any other MCP host (Cursor, …) |
+| `/connections/mcp` | Connect any other MCP host (Gemini, Cursor, …) |
 | `/connections/meta` | Link the Meta ad account |
 
 ### Tool names

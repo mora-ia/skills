@@ -1,6 +1,6 @@
 # Authoring Mora skills
 
-How to write skills that route and behave the same in Claude, ChatGPT/Codex, and Muse (Meta). `npm run validate` enforces the mechanical parts.
+How to write skills that route and behave the same in Claude, ChatGPT/Codex, Gemini, and Muse (Meta). Users never see technical language in any of them (see **Talking to the user** in each skill). `npm run validate` enforces the mechanical parts.
 
 Sources: [Agent Skills spec](https://agentskills.io/specification), [Claude skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [OpenAI build skills](https://learn.chatgpt.com/docs/build-skills).
 
