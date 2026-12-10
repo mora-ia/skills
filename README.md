@@ -14,6 +14,7 @@ Open standard: [Agent Skills](https://agentskills.io/specification).
 | Auth | OAuth 2.1 + PKCE (S256), dynamic client registration, scope `mcp` |
 | OAuth discovery | `https://api.mora.mobi/.well-known/oauth-protected-resource` |
 | Setup in the webapp | `https://app.mora.mobi/connections/claude` · `/connections/chatgpt` · `/connections/muse` · `/connections/mcp` (Gemini and other hosts) |
+| Authorization screen | `https://app.mora.mobi/oauth/mcp/consent`, opened by the host during OAuth (computer or phone app); returns straight to the host after **Permitir** |
 
 Details, tool-name aliases, error codes, and permissions: [`mora-core/references/mcp.md`](skills/mora-core/references/mcp.md).
 

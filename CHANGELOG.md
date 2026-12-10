@@ -2,6 +2,12 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.3.0] - 2026-12-10
+
+### Added
+
+- `mora-core` 1.6.0: what the user sees while connecting, aligned with the Mora webapp 0.97.1. Login by e-mail, Google, or Apple returns to the **Autorizar acesso** screen (the AI's logo linked to Mora, the agency, what the assistant can do, the signed-in account); **Permitir** goes straight back to the host with no "continue" step; reconnecting from the Claude or ChatGPT phone app opens the same screen. New fixes for an expired request and for users without AI access. Webapp route `/oauth/mcp/consent` listed as host-only.
+
 ## [3.2.0] - 2026-12-10
 
 ### Added
