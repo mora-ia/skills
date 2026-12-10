@@ -46,3 +46,15 @@ test("permission table gives a user-facing name for every permission", async () 
   assert.ok(rows.length >= 9);
   for (const r of rows) assert.ok(r.split("|")[2].trim().length > 3, `no plain name: ${r}`);
 });
+
+test("mora-core explains connecting: no login for the user, setup on a computer, per-host steps", async () => {
+  const { body } = await load("mora-core");
+  assert.match(body, /cannot open the Mora login/);
+  assert.match(body, /Never ask for their Mora password, a code, or a token/);
+  assert.match(body, /on a computer/);
+  const mcp = await readFile(join(ROOT, "skills/mora-core/references/mcp.md"), "utf8");
+  const s = section(mcp, "Connecting from each host");
+  for (const host of ["Claude", "ChatGPT", "Muse", "Gemini"]) assert.match(s, new RegExp(`\\| ${host}`));
+  assert.match(s, /developer mode|modo desenvolvedor/);
+  assert.match(s, /Team and Enterprise/);
+});

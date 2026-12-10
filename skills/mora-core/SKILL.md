@@ -13,7 +13,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: platform
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Mora core
@@ -27,6 +27,8 @@ Mora is a CRM for Brazilian real-estate agencies (imobiliárias). Its data (lead
 - Endpoint: `https://api.mora.mobi/v1/mcp`, HTTPS on port 443, MCP Streamable HTTP.
 - Auth: OAuth 2.1 with PKCE, run by the AI host. Never ask for, store, or print a token.
 - If no Mora tools are available or auth fails, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp` (Gemini and other hosts). Do not answer from memory.
+- You cannot open the Mora login or connect for the user. The host opens it when the user adds Mora: they sign in, choose the agency, and tap **Permitir**. Never ask for their Mora password, a code, or a token.
+- Adding Mora is done once, on a computer, in the host's settings (Claude: Configurações → Conectores; ChatGPT: Configurações → Apps, with developer mode). After that it also works on the phone. Steps per host: **Connecting from each host** in [references/mcp.md](references/mcp.md).
 - The connection acts on one agency, the one chosen at consent. To work on another agency, the user reconnects. Permissions are checked on every call, so a change made by an admin applies on the next call.
 
 Full connection details and aliases: [references/mcp.md](references/mcp.md).

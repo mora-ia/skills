@@ -3,6 +3,7 @@
 ## Contents
 
 - Connection
+- Connecting from each host
 - Aliases
 - Writes and idempotency keys
 - Pagination and limits
@@ -29,6 +30,24 @@ The AI host runs the OAuth flow. The agent never asks for, stores, or prints a t
 - **Session renewal:** the host renews the session by itself (refresh token, up to 30 days). If renewal fails, or the user left the agency or lost AI access, the user reconnects.
 
 If tools are missing or a call fails with an auth error, stop and send the user to the webapp alias for their host (below).
+
+## Connecting from each host
+
+Tell the user these steps in plain words, and give the matching webapp page. The Mora login opens by itself during the setup: sign in, choose the agency, tap **Permitir**.
+
+| Host | Where the user adds Mora | Notes |
+| --- | --- | --- |
+| Claude | On a computer: claude.ai or Claude Desktop → Configurações → Conectores → Adicionar conector personalizado; paste the Mora address `https://api.mora.mobi/v1/mcp` | Afterwards it works in the mobile app too. On Team and Enterprise plans the account owner adds the connector first. Page: `/connections/claude` |
+| ChatGPT | On a computer: chatgpt.com → Configurações → Apps → Configurações avançadas → modo desenvolvedor → Criar app; paste the Mora address and choose OAuth | On Business and Enterprise an admin enables developer mode first. Some plans allow only lookups, not changes. Page: `/connections/chatgpt` |
+| Muse | Meta AI with Muse Spark → connectors → add a custom connector | Page: `/connections/muse` |
+| Gemini and others | The host's MCP or connector settings | Page: `/connections/mcp` |
+
+When something fails:
+
+- The host says it could not connect: the login did not finish. Connect again and tap **Permitir**.
+- Mora stopped answering after some days: the connection expired. Reconnect Mora in the host's settings.
+- "No access": the user cannot use AI in this agency, or the plan has a pending issue. An agency admin solves it.
+- A tool is missing or refused: the user lacks that permission. Name the access in plain words (permission table below).
 
 ## Aliases
 

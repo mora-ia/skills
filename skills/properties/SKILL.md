@@ -7,15 +7,15 @@ description: >
   listings with step-by-step confirmation, always returning the public link.
   Use when the user mentions imóveis, imóvel, anúncio, cadastrar imóvel, novo
   imóvel, empreendimento, unidade, condomínio, preço, alterar preço, aluguel,
-  disponível, vendido, foto, SEO do imóvel, link do anúncio, or importar
-  anúncio. Do not use for the lead funnel (leads), scheduling visits (visits),
+  disponível, vendido, foto, SEO do imóvel, link do anúncio, importar
+  anúncio, comparativo, or comparar imóveis. Do not use for the lead funnel (leads), scheduling visits (visits),
   Meta ads (meta), website page texts (site), or credits (profile).
 license: Apache-2.0
 compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HTTPS (443). Follows mora-core rules.
 metadata:
   author: mora-ia
   pack: crm
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Mora properties
@@ -65,6 +65,17 @@ Field-by-field meaning and limits: [references/fields.md](references/fields.md).
 7. **New listing**: follow [references/new-listing.md](references/new-listing.md): collect and confirm step by step, then `property_import_approve` → `property_upsert` with the same body.
 8. **New development**: `development_upsert` without an id, after confirming the full record. To change an existing development, explain that it must be done in the Mora app for now.
 9. **Photo / places**: `property_photo_from_url` (https, JPEG/PNG/WebP up to 10 MiB); `property_enrich_places` for standalone listings. Report "not done" on any soft-fail.
+10. **Compare listings**: see **Comparison link** below. Read-only, no confirmation needed.
+
+## Comparison link
+
+The agency site compares listings side by side at `{site}/compare?imoveis={code}%2C{code}%2C{code}`.
+
+1. Read each listing with `property_get` and take its `code` (the listing code the agency uses, e.g. `1009`) and its `publicUrl`. Never use the internal id.
+2. `{site}` is the scheme and domain of the listings' `publicUrl` (e.g. `https://imobiliaria.example`). Never guess the domain. If no listing has a `publicUrl`, say the comparison needs the agency site to be active.
+3. Join the codes in the order the user gave, separated by `%2C` (an encoded comma). Example: `https://imobiliaria.example/compare?imoveis=1009%2C5201%2C1496`.
+4. Include only listings that are on the site. If one is hidden, a draft, sold, rented, or has no code, leave it out and say which one and why, in plain words.
+5. Reply with one sentence naming the listings and the link. No confirmation is needed; nothing changes.
 
 ## Critical changes (always confirm explicitly)
 
@@ -92,6 +103,7 @@ The user is a broker or agency staff, not a developer. Every reply is plain Braz
 
 - Searches: short table (imóvel, quartos, área, preço), at most 10 rows.
 - After every write: what changed in one or two sentences, then **the public link** from `publicUrl`. If the listing is off the site, say it has no public link while hidden. If the result has no link, say the change is saved and that the link is in the listing page in the Mora app.
+- Comparison: the listings by address or name, then the comparison link.
 - Money as `R$ 850.000`, areas in m².
 
 ## References

@@ -45,6 +45,7 @@ const CASES = [
   ["Me passa o link do anúncio da casa", "properties"],
   ["Melhore o SEO do imóvel da Rua Harmonia", "properties"],
   ["Marca a casa da Rua das Flores como vendido", "properties"],
+  ["Monta um comparativo dos imóveis 1009, 5201 e 1496", "properties"],
   ["Quero impulsionar o anúncio no Instagram Ads", "meta"],
   ["Cria uma campanha no Facebook Ads", "meta"],
   ["Me mostra o relatório de vendas do mês", "reports"],
