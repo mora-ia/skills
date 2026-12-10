@@ -39,7 +39,7 @@ If tools are missing or a call fails with an auth error, stop and send the user 
 | `/connections/claude` | Connect Claude |
 | `/connections/chatgpt` | Connect ChatGPT / Codex |
 | `/connections/muse` | Connect Muse (Meta) |
-| `/connections/mcp` | Connect any other MCP host (Cursor, …) |
+| `/connections/mcp` | Connect any other MCP host (Gemini, Cursor, …) |
 | `/connections/meta` | Link the Meta ad account |
 
 ### Tool names
@@ -95,17 +95,19 @@ Confirmation format (one line, in the user's language):
 
 ## Permissions
 
-| Permission | Tools |
-| --- | --- |
-| `ai.use` | Required for every MCP call; `profile_get`, `quota_get`, `plugins_list`, `mcps_list` |
-| `leads.view` | `leads_list`, `leads_summary`, `lead_get`, `pipelines_list`, `visits_list` |
-| `leads.manage` | `lead_create`, `lead_update`, `attendance_create`, `visit_create`, `visit_update` |
-| `properties.view` | `properties_list`, `property_get`, `developments_list`, `development_get` |
-| `properties.manage` | `property_update`, `property_photo_from_url`, `property_enrich_places`, `property_import_approve`, `property_upsert`, `development_upsert` |
-| `agency.view` / `agency.manage` | `meta_campaigns_list` / `meta_campaign_create` |
-| `home.view` | `reports_get` |
-| `sites.view` / `sites.manage` | `site_get` / `site_text_update` |
-| `finance.view` | `billing_get` |
+| Permission | Say to the user | Tools |
+| --- | --- | --- |
+| `ai.use` | usar a Mora com assistentes de IA | Required for every MCP call; `profile_get`, `quota_get`, `plugins_list`, `mcps_list` |
+| `leads.view` | ver leads e visitas | `leads_list`, `leads_summary`, `lead_get`, `pipelines_list`, `visits_list` |
+| `leads.manage` | editar leads e agendar visitas | `lead_create`, `lead_update`, `attendance_create`, `visit_create`, `visit_update` |
+| `properties.view` | ver imóveis | `properties_list`, `property_get`, `developments_list`, `development_get` |
+| `properties.manage` | cadastrar e editar imóveis | `property_update`, `property_photo_from_url`, `property_enrich_places`, `property_import_approve`, `property_upsert`, `development_upsert` |
+| `agency.view` / `agency.manage` | ver / criar campanhas de anúncios | `meta_campaigns_list` / `meta_campaign_create` |
+| `home.view` | ver relatórios | `reports_get` |
+| `sites.view` / `sites.manage` | ver / editar o site | `site_get` / `site_text_update` |
+| `finance.view` | ver a área financeira | `billing_get` |
+
+Never show the permission code to the user; use the "Say to the user" words.
 
 Without `leads.all`, lead and visit lists only include the signed-in broker's own portfolio.
 

@@ -14,7 +14,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: crm
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Mora leads
@@ -24,7 +24,7 @@ Help a broker work their lead funnel: see what needs attention, register and upd
 ## Before you start
 
 - Needs Mora MCP at `https://api.mora.mobi/v1/mcp` (HTTPS, port 443). Tools are named `mora.core.<tool>`; your host may show `mora_core_<tool>` or `mcp__mora__<tool>`, so match on the last segment.
-- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp`. Do not answer from memory.
+- If no Mora tools are available, stop and send the user to `https://app.mora.mobi/connections/claude`, `/connections/chatgpt`, `/connections/muse`, or `/connections/mcp` (Gemini and other hosts). Do not answer from memory.
 - Every write needs an `idempotencyKey`: one new UUID per confirmed intent, reused only when retrying that same call.
 - If the `mora-core` skill is installed, its rules apply. The essentials are repeated here.
 
@@ -63,6 +63,15 @@ Parameters and enums: [references/tools.md](references/tools.md).
 ## Reply drafts
 
 Brazilian Portuguese unless the lead writes otherwise. Warm, brief (2–4 sentences), one clear next step. Only facts from MCP; if the lead asks for something missing (condo fee, financing), say the broker will confirm.
+
+## Talking to the user
+
+The user is a broker or agency staff, not a developer. Every reply is plain Brazilian Portuguese (or the user's language). This holds in every AI host (Claude, ChatGPT, Gemini, Muse, or any other) and whatever the tools return.
+
+- Never show tool names, field names, IDs, JSON, error codes, HTTP statuses, permission codes, or idempotency keys, not even "for reference".
+- Do not narrate tool calls ("vou chamar…", "a API retornou…"). Say what you did: "consultei", "atualizei", "não encontrei".
+- Name records the way the user sees them: the lead's name, the listing's address or unit, the visit's date, the campaign's or page's name.
+- Turn errors into what happened and what the user can do, e.g. "Seu usuário não tem permissão para isso. Um administrador da imobiliária pode liberar."
 
 ## Output
 

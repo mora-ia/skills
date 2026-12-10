@@ -2,6 +2,25 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.1.0] - 2026-12-09
+
+### Fixed
+
+- Technical terms reached the user in Muse (tool names, IDs, permission codes). Hosts like Muse may load one skill alone, so every domain skill now has its own **Talking to the user** section: no tool names, field names, IDs, JSON, error codes, HTTP statuses, permission codes, or idempotency keys, and no narration of tool calls.
+- `mora-core` 1.4.0: the plain-language rule now opens the skill; permission errors are explained by a plain name ("editar imóveis"), never by the permission code. The permission table has a "Say to the user" column.
+- `meta` 2.1.0: lists and confirmations no longer show campaign ids; permission errors in plain words.
+- `profile` 2.1.0: permission lists and errors use plain names.
+- `site` 1.2.0: page lists show the page link, not the internal path.
+- `leads` 1.2.0, `reports` 1.1.0, `visits` (minor), `properties` 2.0.1: shared plain-language section.
+
+- The rule holds in every AI host: Claude, ChatGPT, Gemini, Muse, and any other. Raw error text from a tool is always translated, never pasted.
+- `mora-core`: when a tool error starts with a sentence for the user and ends with a `(code: …)` line (Mora core 0.38 and later), the agent uses the sentence and never repeats the code line.
+- Gemini listed as a supported host (README, `mora-core` compatibility); it connects through `/connections/mcp`.
+
+### Added
+
+- `tests/plain-language.test.mjs`: every skill carries the rule; outputs never list IDs, paths, or permission codes; every permission has a user-facing name.
+
 ## [3.0.0] - 2026-12-09
 
 ### Breaking
