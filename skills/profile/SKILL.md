@@ -13,7 +13,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: account
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Mora profile and account
@@ -41,8 +41,8 @@ Answer account questions from live data, and explain permission or credit errors
 
 1. **Who / which agency / permissions**: `profile_get`; answer only what was asked.
 2. **Credits**: `quota_get`; report remaining daily, monthly, and pack credits and when the month ends, exactly as returned.
-3. **Plan and invoices**: `billing_get`. List open or overdue invoices with amount, due date, and payment link from the result. On `forbidden`, say `finance.view` is required.
-4. **Permission denied elsewhere**: `profile_get`, name the missing permission (see the table in `mora-core`), and say an agency admin can grant it.
+3. **Plan and invoices**: `billing_get`. List open or overdue invoices with amount, due date, and payment link from the result. If permission is denied, say the user needs access to the agency's financial area, which an agency admin can grant.
+4. **Permission denied elsewhere**: `profile_get`, say in plain words which access is missing, using the user-facing name from the permission table in `mora-core`, and say an agency admin can grant it.
 5. **Insufficient credits**: tell the user to buy credits in the Mora webapp. Do not retry the failed action.
 
 ## Rules
@@ -51,10 +51,19 @@ Answer account questions from live data, and explain permission or credit errors
 - Do not call `credits_spend` or `credits_refund`; they are reserved for Mora apps. Connecting through MCP does not consume credits.
 - Never print tokens, keys, or OAuth secrets, even if a tool returns them.
 
+## Talking to the user
+
+The user is a broker or agency staff, not a developer. Every reply is plain Brazilian Portuguese (or the user's language).
+
+- Never show tool names, field names, IDs, JSON, error codes, HTTP statuses, permission codes, or idempotency keys, not even "for reference".
+- Do not narrate tool calls ("vou chamar…", "a API retornou…"). Say what you did: "consultei", "atualizei", "não encontrei".
+- Name records the way the user sees them: the lead's name, the listing's address or unit, the visit's date, the campaign's or page's name.
+- Turn errors into what happened and what the user can do, e.g. "Seu usuário não tem permissão para isso. Um administrador da imobiliária pode liberar."
+
 ## Output
 
 - Short answers: "Você tem **120** créditos de IA restantes neste mês (renova em 01/01)."
-- Permission lists: bullets grouped by area.
+- Permission lists: bullets grouped by area, with plain names ("ver leads", "editar imóveis"), never permission codes.
 - Invoices: table with description, amount, due date, status, payment link.
 
 ## References

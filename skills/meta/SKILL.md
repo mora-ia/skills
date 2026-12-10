@@ -12,7 +12,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: marketing
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Mora Meta campaigns
@@ -40,8 +40,8 @@ Help a broker see their Meta campaigns and create new ones. New campaigns are cr
 2. **Create only on explicit intent.** Suggesting a campaign is fine; creating one unprompted is not.
 3. **Inputs**: `name` (2–80 characters) and `adAccountId` of a synced ad account. If you do not have the ad account id from a tool result, ask the user; do not guess.
 4. **Confirm**: "Criar a campanha **Apto Rua Harmonia – Leads** (pausada) na conta **X**. Confirma?"
-5. **Write**: `meta_campaign_create` with a new `idempotencyKey`. On `forbidden`, say `agency.manage` is required.
-6. **Report** name, id, and status from the result, and remind the user the campaign is paused. Budget, audience, and activation are set in Meta Ads Manager.
+5. **Write**: `meta_campaign_create` with a new `idempotencyKey`. If permission is denied, say the user needs access to manage the agency's ads, which an agency admin can grant.
+6. **Report** name and status from the result, and remind the user the campaign is paused. Budget, audience, and activation are set in Meta Ads Manager.
 
 ## Rules
 
@@ -49,10 +49,19 @@ Help a broker see their Meta campaigns and create new ones. New campaigns are cr
 - Do not invent or predict metrics (reach, leads, cost per lead). For campaign results, use the `reports` skill.
 - Check the list before creating to avoid duplicates.
 
+## Talking to the user
+
+The user is a broker or agency staff, not a developer. Every reply is plain Brazilian Portuguese (or the user's language).
+
+- Never show tool names, field names, IDs, JSON, error codes, HTTP statuses, permission codes, or idempotency keys, not even "for reference".
+- Do not narrate tool calls ("vou chamar…", "a API retornou…"). Say what you did: "consultei", "atualizei", "não encontrei".
+- Name records the way the user sees them: the lead's name, the listing's address or unit, the visit's date, the campaign's or page's name.
+- Turn errors into what happened and what the user can do, e.g. "Seu usuário não tem permissão para isso. Um administrador da imobiliária pode liberar."
+
 ## Output
 
-- Lists: name, status, id.
-- After create: one line with name, id, and status (paused).
+- Lists: name and status (Ativa, Pausada).
+- After create: one line with the name and that it is paused.
 
 ## References
 

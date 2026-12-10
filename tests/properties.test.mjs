@@ -132,7 +132,7 @@ test("user-facing replies in every skill carry no technical language", async () 
 
 test("plain-language rule is shared by every skill through mora-core", async () => {
   const core = parseSkill(await readFile(join(ROOT, "skills/mora-core/SKILL.md"), "utf8")).body;
-  assert.match(core, /plain language, with no technical terms/);
+  assert.match(core, /Talking to the user comes first/);
   const voice = await readFile(join(ROOT, "skills/mora-core/references/voice.md"), "utf8");
   assert.match(voice, /## Plain language for the user/);
   assert.match(body, /## Talking to the user/);

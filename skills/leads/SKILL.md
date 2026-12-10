@@ -14,7 +14,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: crm
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Mora leads
@@ -63,6 +63,15 @@ Parameters and enums: [references/tools.md](references/tools.md).
 ## Reply drafts
 
 Brazilian Portuguese unless the lead writes otherwise. Warm, brief (2–4 sentences), one clear next step. Only facts from MCP; if the lead asks for something missing (condo fee, financing), say the broker will confirm.
+
+## Talking to the user
+
+The user is a broker or agency staff, not a developer. Every reply is plain Brazilian Portuguese (or the user's language).
+
+- Never show tool names, field names, IDs, JSON, error codes, HTTP statuses, permission codes, or idempotency keys, not even "for reference".
+- Do not narrate tool calls ("vou chamar…", "a API retornou…"). Say what you did: "consultei", "atualizei", "não encontrei".
+- Name records the way the user sees them: the lead's name, the listing's address or unit, the visit's date, the campaign's or page's name.
+- Turn errors into what happened and what the user can do, e.g. "Seu usuário não tem permissão para isso. Um administrador da imobiliária pode liberar."
 
 ## Output
 
