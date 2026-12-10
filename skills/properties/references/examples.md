@@ -61,3 +61,11 @@ On yes: `mora.core.property_update` with `bodyJson` `{"status": "sold"}` and `ex
 ## Photo soft-fail
 
 `mora.core.property_photo_from_url` fails → "Não consegui salvar a foto agora. Quer que eu tente de novo?" Never say it was added.
+
+## Comparison link
+
+User: "Monta um comparativo dos imóveis 1009, 5201 e 1496 para eu mandar ao cliente."
+
+Read the three listings, take their codes and the site address from the public link, then reply:
+
+> Aqui está o comparativo da casa da Rua das Flores, do apartamento da Rua Harmonia e da cobertura do Residencial Aurora: https://imobiliaria.example/compare?imoveis=1009%2C5201%2C1496

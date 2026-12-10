@@ -6,6 +6,7 @@ All notable changes to the Mora skills. Versions follow [semver](https://semver.
 
 ### Added
 
+- `properties` 2.1.0: comparison link of listings on the agency site, `{site}/compare?imoveis={code}%2C{code}%2C…`, built from the listing codes and the domain of their public link; listings off the site are left out and named. `leads` 1.2.1 points to it. Catalog field `code`.
 - `mora-core` 1.5.0: how users connect Mora in each host. The agent cannot open the Mora login and never asks for a password, code, or token; Mora is added once on a computer (Claude: Configurações → Conectores; ChatGPT: Configurações → Apps with developer mode) and then works on the phone. New "Connecting from each host" table with plan notes (Claude Team/Enterprise owner, ChatGPT admin and lookup-only plans) and plain fixes for failed or expired connections.
 
 ## [3.1.0] - 2026-12-09

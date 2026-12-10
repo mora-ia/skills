@@ -14,7 +14,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: crm
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Mora leads
@@ -85,6 +85,7 @@ The user is a broker or agency staff, not a developer. Every reply is plain Braz
 
 ## Related skills
 
+- Comparison link of several listings to send a lead → `properties`
 - Schedule or reschedule a visit → `visits`
 - Listing price, address, photos → `properties`
 - Funnel metrics over a period → `reports`

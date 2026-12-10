@@ -4,6 +4,7 @@
     "approvalToken",
     "availableUnits",
     "blockId",
+    "code",
     "condoFee",
     "developmentId",
     "h1Tag",

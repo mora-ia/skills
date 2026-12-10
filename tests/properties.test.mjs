@@ -137,3 +137,13 @@ test("plain-language rule is shared by every skill through mora-core", async () 
   assert.match(voice, /## Plain language for the user/);
   assert.match(body, /## Talking to the user/);
 });
+
+test("comparison link uses listing codes, the site domain, and encoded commas", async () => {
+  const s = section(body, "Comparison link");
+  assert.ok(s, "missing Comparison link section");
+  assert.match(s, /\{site\}\/compare\?imoveis=\{code\}%2C\{code\}%2C\{code\}/);
+  assert.match(s, /Never use the internal id/);
+  assert.match(s, /Never guess the domain/);
+  assert.match(s, /publicUrl/);
+  assert.match(await read("references/examples.md"), /\/compare\?imoveis=1009%2C5201%2C1496/);
+});
