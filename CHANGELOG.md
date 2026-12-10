@@ -2,6 +2,12 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.2.0] - 2026-12-10
+
+### Added
+
+- `mora-core` 1.5.0: how users connect Mora in each host. The agent cannot open the Mora login and never asks for a password, code, or token; Mora is added once on a computer (Claude: Configurações → Conectores; ChatGPT: Configurações → Apps with developer mode) and then works on the phone. New "Connecting from each host" table with plan notes (Claude Team/Enterprise owner, ChatGPT admin and lookup-only plans) and plain fixes for failed or expired connections.
+
 ## [3.1.0] - 2026-12-09
 
 ### Fixed
