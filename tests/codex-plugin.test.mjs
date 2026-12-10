@@ -45,4 +45,6 @@ test("release workflow pins actions by SHA and only reads the repo", async () =>
   const wf = await readFile(join(ROOT, ".github/workflows/release-mora-plugin.yml"), "utf8");
   assert.match(wf, /permissions:\n  contents: read/);
   for (const m of wf.matchAll(/uses: (\S+)/g)) assert.match(m[1], /@[0-9a-f]{40}$/, m[1]);
+  // GitHub would wrap the plugin ZIP in a second ZIP, which ChatGPT rejects.
+  assert.match(wf, /archive: false/);
 });

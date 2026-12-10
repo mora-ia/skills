@@ -1,7 +1,8 @@
 name: Empacotar plugin MORA IA
 
 # Gera o ZIP do plugin para o ChatGPT/Codex a partir de uma tag plugin-vX.Y.Z.
-# A publicação no ChatGPT continua manual: baixe o ZIP em Actions → Artifacts.
+# A publicação no ChatGPT continua manual: baixe o ZIP em Actions → Artifacts
+# (é o próprio ZIP do plugin, sem outro ZIP em volta).
 on:
   push:
     tags:
@@ -107,3 +108,5 @@ jobs:
           name: ${{ steps.package.outputs.name }}
           path: ${{ steps.package.outputs.path }}
           if-no-files-found: error
+          # Sem compactar de novo: o download já é o ZIP do plugin, pronto para enviar ao ChatGPT.
+          archive: false
