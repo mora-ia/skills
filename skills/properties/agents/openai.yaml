@@ -1,7 +1,7 @@
 interface:
   display_name: "Mora Properties"
-  short_description: "Listings, developments, photos, and places"
-  default_prompt: "Quais imóveis de 3 quartos tenho disponíveis?"
+  short_description: "Listings, developments, prices, SEO, and links"
+  default_prompt: "Quero cadastrar um imóvel novo"
 
 policy:
   allow_implicit_invocation: true

@@ -13,7 +13,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: platform
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Mora core
@@ -62,6 +62,8 @@ Codes and the permission table: [references/mcp.md](references/mcp.md).
 ## 6. Voice and language
 
 Reply in the user's language (usually Brazilian Portuguese). Drafts meant for clients follow [references/voice.md](references/voice.md).
+
+Every reply to the user is in plain language, with no technical terms: never show field names, IDs, JSON, tool names, error codes, or HTTP statuses. Translate them into what happened and what the user can do. Table of translations: [references/voice.md](references/voice.md).
 
 ## 7. Security
 

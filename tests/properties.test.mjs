@@ -1,0 +1,139 @@
+// Regression: product requirements for listing registration and changes.
+// - every change is confirmed; critical changes are listed explicitly
+// - price changes adjust every dependent text in one save and never touch the public link (slug)
+// - developments vs units vs standalone listings are explicit
+// - strong SEO guidance
+// - replies to the user carry no technical language
+// - the public link is returned after every change
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { parseSkill, section } from "../scripts/lib/lint.mjs";
+import { ROOT } from "./helpers.mjs";
+
+const P = join(ROOT, "skills/properties");
+const read = (p) => readFile(join(P, p), "utf8");
+const skill = parseSkill(await read("SKILL.md"));
+const body = skill.body;
+
+test("properties ships the full reference set", async () => {
+  const refs = await readdir(join(P, "references"));
+  for (const f of ["model.md", "fields.md", "price-changes.md", "seo.md", "new-listing.md", "tools.md", "examples.md"]) {
+    assert.ok(refs.includes(f), `missing references/${f}`);
+    assert.ok(body.includes(`(references/${f})`), `SKILL.md does not link references/${f}`);
+  }
+});
+
+test("public link is returned after every write", () => {
+  const output = section(body, "Output");
+  assert.match(output, /After every write/);
+  assert.match(output, /`publicUrl`/);
+  assert.match(output, /public link/i);
+  assert.match(output, /off the site/i, "must explain listings without a public link");
+});
+
+test("slug is never sent or changed anywhere", async () => {
+  const files = ["SKILL.md", ...(await readdir(join(P, "references"))).map((f) => `references/${f}`)];
+  for (const f of files) {
+    const lines = (await read(f)).split("\n");
+    lines.forEach((line, i) => {
+      if (/`slug`|"slug"/.test(line)) {
+        assert.match(line, /never|não/i, `${f}:${i + 1} mentions slug without forbidding it`);
+      }
+    });
+  }
+  assert.match(section(body, "Rules"), /Never send `slug`/);
+  assert.match(section(body, "Rules"), /link after a write differs/);
+});
+
+test("full-replace tools are forbidden for updates", async () => {
+  const tools = section(body, "Tools");
+  assert.match(tools, /`mora\.core\.property_upsert`[^\n]*Never for updates/);
+  assert.match(tools, /`mora\.core\.development_upsert`[^\n]*Never for updates/);
+  const ref = await read("references/tools.md");
+  assert.match(ref, /Do not pass `propertyId`/);
+  assert.match(ref, /Do not pass `developmentId`/);
+});
+
+test("critical changes require explicit confirmation", () => {
+  const critical = section(body, "Critical changes (always confirm explicitly)");
+  for (const term of [/price/i, /availability|status/i, /title/i, /address/i, /development/i, /SEO/]) {
+    assert.match(critical, term);
+  }
+  const workflow = section(body, "Workflow");
+  assert.match(workflow, /before → after table/);
+  assert.match(workflow, /explicit "sim"/);
+  assert.match(workflow, /`expectedRevision`/);
+  assert.match(workflow, /Verify/);
+});
+
+test("price changes adjust every dependent value in one save", async () => {
+  const doc = await read("references/price-changes.md");
+  for (const term of [/promotional/i, /Description/, /price per m²/i, /Google/, /Payment conditions/, /Highlight/, /Public link/, /one call/i, /Verify/, /leads/i]) {
+    assert.match(doc, term);
+  }
+  assert.match(doc, /Never include `slug`/);
+  assert.match(doc, /\*\*Never touch\.\*\*/);
+});
+
+test("developments, units and standalone listings are explicit", async () => {
+  assert.match(body, /## How Mora organizes listings/);
+  const model = await read("references/model.md");
+  assert.match(model, /No\. Shows the range/);
+  assert.match(model, /What a unit inherits/);
+  assert.match(model, /Never inherited: price/);
+  assert.match(model, /One level only/);
+  assert.match(model, /Where to make each change/);
+  assert.match(model, /Decision guide/);
+});
+
+test("SEO guidance keeps Google limits and its own examples within them", async () => {
+  const seo = await read("references/seo.md");
+  assert.match(seo, /Up to 60 characters/);
+  assert.match(seo, /Up to 160 characters/);
+  assert.match(seo, /Never change the public link/);
+  const titles = [...section(seo, "Google title").matchAll(/^- "([^"]+)"/gm)].map((m) => m[1]);
+  assert.ok(titles.length >= 2);
+  for (const t of titles) assert.ok(t.length <= 60, `Google title example over 60 (${t.length}): ${t}`);
+  const text = section(seo, "Google text").match(/^"([^"]+)"/m);
+  assert.ok(text && text[1].length <= 160, "Google text example over 160");
+});
+
+test("new listing is collected and confirmed step by step", async () => {
+  const doc = await read("references/new-listing.md");
+  assert.match(doc, /Steps 1–7/);
+  assert.match(doc, /"Está certo\?"/);
+  assert.match(doc, /Final review/);
+  assert.match(doc, /"Posso cadastrar o imóvel assim\?"/);
+  assert.match(doc, /\*\*same\*\* `bodyJson`/);
+});
+
+// Quoted replies (lines starting with ">") are what the user reads. No technical language there.
+const TECH = [/`/, /mora\.core\./, /\b[a-z]+[A-Z][A-Za-z]+\b/, /[{}]/, /\b[0-9a-f]{8}-[0-9a-f]{4}-/, /\bHTTP\b/, /\bslug\b|\bJSON\b|\bUUID\b/i];
+
+test("user-facing replies in every skill carry no technical language", async () => {
+  const skills = (await readdir(join(ROOT, "skills"), { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name);
+  let checked = 0;
+  for (const s of skills) {
+    const dir = join(ROOT, "skills", s, "references");
+    const files = await readdir(dir).catch(() => []);
+    for (const f of files.filter((x) => x.endsWith(".md"))) {
+      const lines = (await readFile(join(dir, f), "utf8")).split("\n");
+      lines.forEach((line, i) => {
+        if (!line.startsWith(">")) return;
+        checked++;
+        for (const re of TECH) assert.doesNotMatch(line, re, `${s}/references/${f}:${i + 1} shows technical language to the user`);
+      });
+    }
+  }
+  assert.ok(checked > 10, "expected quoted user-facing replies in the examples");
+});
+
+test("plain-language rule is shared by every skill through mora-core", async () => {
+  const core = parseSkill(await readFile(join(ROOT, "skills/mora-core/SKILL.md"), "utf8")).body;
+  assert.match(core, /plain language, with no technical terms/);
+  const voice = await readFile(join(ROOT, "skills/mora-core/references/voice.md"), "utf8");
+  assert.match(voice, /## Plain language for the user/);
+  assert.match(body, /## Talking to the user/);
+});

@@ -1,33 +1,63 @@
 # Properties examples
 
-## Search
+Replies to the user are in plain Portuguese, with no technical terms.
 
-**User:** Quais apartamentos de 3 quartos em Pinheiros até 1 milhão?
+## Price change with dependent texts
 
-1. `mora.core.properties_list` with `kind: "apartment"`, `district: "Pinheiros"`, `roomsMin: 3`, `priceMax: 1000000`.
-2. Table of the returned rows only. If none match, say so and offer to widen the search.
-
-## Price change with conditional save
-
-**User:** Atualize o preço do apê da Rua Harmonia para 850 mil.
+**User:** Baixa o apê da Rua Harmonia para 850 mil.
 
 1. `mora.core.properties_list` with `q: "Harmonia"` → one match.
-2. `mora.core.property_get` → price R$ 890.000, `revision: 14`.
-3. Confirm: "Vou alterar o preço de R$ 890.000 para R$ 850.000. Confirma?"
-4. On yes: `mora.core.property_update` with `price: 850000`, `expectedRevision: 14`, new `idempotencyKey`.
-5. `property_revision_conflict` → re-read, tell the user what changed in the meantime, confirm again.
+2. `mora.core.property_get` → R$ 890.000, private area 90 m², `revision: 14`, description cites "R$ 890.000 (R$ 9.889/m²)", Google text cites "R$ 890 mil", link `https://imobiliaria.example/imovel/apartamento-harmonia-0123`.
+3. Plan and confirm:
 
-## Photo
+> Vou fazer estas mudanças no apartamento da Rua Harmonia:
+>
+> | O que muda | Antes | Depois |
+> | --- | --- | --- |
+> | Preço de venda | R$ 890.000 | R$ 850.000 |
+> | Descrição (trecho) | R$ 890.000 (R$ 9.889/m²) | R$ 850.000 (R$ 9.444/m²) |
+> | Texto do Google | …por R$ 890 mil… | …por R$ 850 mil… |
+>
+> O link do anúncio continua o mesmo. Posso aplicar?
 
-**User:** Adicione esta foto ao imóvel: https://example.com/foto.jpg
+4. On yes: one `mora.core.property_update` with `price: 850000`, `description`, `bodyJson` with the new `seoDescription`, `expectedRevision: 14`, new `idempotencyKey`.
+5. Re-read; values match; link unchanged.
+6. Reply:
 
-1. `mora.core.property_photo_from_url`.
-2. On failure: "Não consegui salvar a foto agora. Quer que eu tente de novo?" Do not say it was added.
+> Pronto! O apartamento da Rua Harmonia agora está por R$ 850.000, e a descrição e o texto do Google foram atualizados. Link do anúncio: https://imobiliaria.example/imovel/apartamento-harmonia-0123
+>
+> Há 3 clientes interessados nesse imóvel. Quer que eu liste para você avisá-los?
 
-## Import from a portal
+## Price below the promotional price
 
-**User:** Importa este anúncio: https://portal.example/imovel/123 (user pasted the listing details)
+Listing at R$ 500.000 with promotion R$ 480.000; user asks for R$ 470.000.
 
-1. Build the listing body only from what the user provided. Show title, price, address, rooms, area.
-2. User approves → `mora.core.property_import_approve` with that `bodyJson` and `sourceUrl`.
-3. `mora.core.property_upsert` with the same `bodyJson`, the `approvalToken`, and `sourceUrl`.
+> Esse imóvel está em promoção por R$ 480.000. Com o novo preço de R$ 470.000, a promoção deixaria de fazer sentido. Prefere encerrar a promoção ou definir um novo preço promocional abaixo de R$ 470.000?
+
+## Unit address
+
+**User:** O endereço da unidade 101 do Residencial Aurora está errado.
+
+> A unidade 101 usa o endereço do Residencial Aurora, que vale para todas as 24 unidades. A correção precisa ser feita no cadastro do empreendimento, no app da Mora, e vai atualizar todas as unidades de uma vez.
+
+## Taking a listing off the site
+
+**User:** Vendemos a casa da Rua das Flores.
+
+> Vou marcar a casa da Rua das Flores como vendida. Ela sai do site e o link deixa de mostrar o anúncio. Confirma?
+
+On yes: `mora.core.property_update` with `bodyJson` `{"status": "sold"}` and `expectedRevision`. Reply: "Feito! A casa foi marcada como vendida e não aparece mais no site."
+
+## New unit
+
+**User:** Cadastra a unidade 302 do Residencial Aurora, 2 quartos, 65 m², R$ 520 mil.
+
+1. `mora.core.developments_list` with `q: "Aurora"` → `mora.core.development_get` → unit 302 not in use.
+2. Confirm: "Vou cadastrar a unidade 302 do Residencial Aurora. Ela usa o endereço e a construtora do empreendimento. Está certo?"
+3. Collect the missing steps (bathrooms, parking, texts), confirm the final review.
+4. `mora.core.property_import_approve` → `mora.core.property_upsert` with the same body and `externalRef: "manual-…"`.
+5. Reply with the summary and the public link.
+
+## Photo soft-fail
+
+`mora.core.property_photo_from_url` fails → "Não consegui salvar a foto agora. Quer que eu tente de novo?" Never say it was added.

@@ -23,7 +23,7 @@ Details, tool-name aliases, error codes, and permissions: [`mora-core/references
 | --- | --- | --- |
 | [`mora-core`](skills/mora-core/SKILL.md) | platform | Connection, tool aliases, idempotency, errors, permissions, voice |
 | [`leads`](skills/leads/SKILL.md) | crm | Lead funnel, stages, create/update, interactions, replies |
-| [`properties`](skills/properties/SKILL.md) | crm | Listings, developments, photos, places, portal import |
+| [`properties`](skills/properties/SKILL.md) | crm | New listings step by step, developments and units, prices with dependent texts, SEO, public link |
 | [`visits`](skills/visits/SKILL.md) | crm | Schedule, reschedule, complete, cancel visits |
 | [`meta`](skills/meta/SKILL.md) | marketing | List and create (paused) Meta campaigns |
 | [`site`](skills/site/SKILL.md) | marketing | Website page texts and SEO (live on save) |
