@@ -1,7 +1,7 @@
 {
   "name": "@mora-ia/skills",
   "private": true,
-  "version": "3.8.0",
+  "version": "3.9.0",
   "description": "Mora Agent Skills for Claude, ChatGPT/Codex, Muse, and other Agent Skills hosts",
   "license": "Apache-2.0",
   "scripts": {
