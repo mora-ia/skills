@@ -2,6 +2,12 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.10.0] - 2026-12-14
+
+### Added
+
+- `properties` minor (2.2.0): new `references/organize-input.md` for new listings sent all at once (loose text, photos, PDF) or as a link (DWV, portals, developer sites). The agent reads everything first, organizes a listing sheet (informado / conflito / faltando) and asks once for what is missing; splits and standardizes the address and never invents a ZIP code; chooses photos (leaves out blurred, duplicate, watermarked, or third-party images), orders them with a cover, and adds them after creating; rewrites texts without other people's contacts; runs a quality check before the final review. DWV links that need a login → asks for the PDF, text, or photo links. `new-listing.md`, `SKILL.md`, and a worked example point to it. New regression test.
+
 ## [3.9.0] - 2026-12-10
 
 ### Changed

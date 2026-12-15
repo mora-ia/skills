@@ -58,6 +58,34 @@ On yes: `mora.core.property_update` with `bodyJson` `{"status": "sold"}` and `ex
 4. `mora.core.property_import_approve` → `mora.core.property_upsert` with the same body and `externalRef: "manual-…"`.
 5. Reply with the summary and the public link.
 
+## New listing from loose information or a DWV link
+
+**User:** Cadastra esse: https://app.dwv.com.br/… — unidade 804, 3 dorms sendo 1 suíte, 2 vagas, 98m², R$ 1,15 mi. Fotos no link.
+
+1. Open the link; it needs a login, so ask for the material:
+
+> Não consigo abrir esse link da DWV daqui, porque ele pede acesso de corretor. Pode me mandar o PDF ou book do empreendimento, ou colar o texto e os links das fotos?
+
+2. With the book: development "Residencial Vista Parque" is not in Mora → propose the development first (address split and standardized, ZIP code checked), then the unit.
+3. Organize the sheet, mark conflicts and gaps, plan the photos, and ask once:
+
+> Organizei a unidade 804 do Residencial Vista Parque:
+>
+> - Tipo: apartamento à venda, na planta
+> - Endereço: Rua das Palmeiras, 1200, Jardim Botânico, Curitiba (PR), CEP 80210-000
+> - 3 quartos (1 suíte), 2 vagas, 98 m²
+> - Preço: R$ 1.150.000
+> - Fotos: 12 escolhidas, capa com a fachada. Deixei de fora 3 repetidas e 1 com a marca de outra imobiliária.
+>
+> Falta só confirmar:
+> 1. Os 98 m² são de área privativa ou total?
+> 2. Quantos banheiros?
+> 3. O valor do condomínio previsto, se houver.
+> 4. A tabela de preços é de outubro. O preço continua valendo?
+> 5. No site, o endereço aparece completo ou só rua e bairro?
+
+4. Write new texts (no copy of the book, no contacts of others), run the quality check, show the final review, create, add the photos in order, and reply with the link.
+
 ## Photo soft-fail
 
 `mora.core.property_photo_from_url` fails → "Não consegui salvar a foto agora. Quer que eu tente de novo?" Never say it was added.
