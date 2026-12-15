@@ -117,6 +117,9 @@ Not shown on the site. Change only when asked.
 | hidden | fora do site |
 | draft | rascunho |
 | sold / rented | vendido / alugado |
+| photo position changed | "As fotos mudaram enquanto eu preparava a remoção. Vou recarregar e te mostrar de novo." |
+| no watermark | "A imobiliária ainda não tem marca d'água configurada, e por isso a foto não pode ser salva. Um administrador configura isso no app da Mora." |
+| ZIP code not found | "Não encontrei esse CEP. Pode conferir?" |
 | already imported | "Esse imóvel já foi cadastrado antes. Quer que eu mostre o cadastro atual e atualize o que for preciso?" |
 | revision conflict | "Alguém alterou este imóvel enquanto eu preparava a mudança. Vou recarregar e te mostrar de novo." |
 | validation error | Explain which information is missing or out of range, using the label |

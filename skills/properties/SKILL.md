@@ -45,9 +45,12 @@ Edit each thing where it lives: address, builder, and common areas on the develo
 | `mora.core.property_get` | read | One listing, with its `revision` |
 | `mora.core.property_update` | write | Any change to an existing listing (merge, conditional on `expectedRevision`) |
 | `mora.core.property_photo_from_url` | write | Add a photo from a public https URL |
+| `mora.core.property_photo_upload` | write | Add a photo from a file sent in the conversation |
+| `mora.core.property_photo_remove` | write | Remove one photo (always confirm first) |
 | `mora.core.property_photos_list` | read | A listing's photos in site order, cover first |
 | `mora.core.property_photos_reorder` | write | Put the photos in a new order; the first one becomes the cover |
 | `mora.core.property_amenities_catalog` | read | Amenities Mora accepts, for the unit and for the condominium |
+| `mora.core.address_lookup` | read | Street, district, city, and state of a ZIP code |
 | `mora.core.property_enrich_places` | write | Refresh nearby places (standalone listings only) |
 | `mora.core.property_import_approve` | write | Approval token for a new listing |
 | `mora.core.property_upsert` | write | Create a new listing with the approval token. Never for updates. |
@@ -67,7 +70,7 @@ Field-by-field meaning and limits: [references/fields.md](references/fields.md).
 6. **Report**: a short plain-language summary and the public link (see **Output**).
 7. **New listing**: follow [references/new-listing.md](references/new-listing.md): collect and confirm step by step, then `property_import_approve` → `property_upsert` with the same body. When the user sends everything at once (loose text, photos, a PDF) or a link (DWV, portal, developer site), first organize it with [references/organize-input.md](references/organize-input.md): address split and standardized, photos chosen and ordered with a cover, texts rewritten, quality checked.
 8. **New development**: `development_upsert` without an id, after confirming the full record. To change an existing development, explain that it must be done in the Mora app for now.
-9. **Photo / places**: `property_photo_from_url` (https, JPEG/PNG/WebP up to 10 MiB), then `property_photos_list` to check the order and `property_photos_reorder` to fix it or change the cover; `property_enrich_places` for standalone listings. Report "not done" on any soft-fail.
+9. **Photo / places**: `property_photo_from_url` (https, JPEG/PNG/WebP up to 10 MiB), or `property_photo_upload` for a file sent in the conversation, then `property_photos_list` to check the order and `property_photos_reorder` to fix it or change the cover. Removing a photo: `property_photos_list`, confirm naming the photo, then `property_photo_remove` with the position you read; `property_enrich_places` for standalone listings. Report "not done" on any soft-fail.
 10. **Compare listings**: see **Comparison link** below. Read-only, no confirmation needed.
 
 ## Comparison link
@@ -82,7 +85,7 @@ The agency site compares listings side by side at `{site}/compare?imoveis={code}
 
 ## Critical changes (always confirm explicitly)
 
-Price, rent, promotional price, or fees · availability or status (taking it off the site, sold, rented) · title · address · linking or unlinking a development, or the unit number · rewriting the description · SEO texts · anything that affects all units of a development.
+Price, rent, promotional price, or fees · removing a photo · availability or status (taking it off the site, sold, rented) · title · address · linking or unlinking a development, or the unit number · rewriting the description · SEO texts · anything that affects all units of a development.
 
 ## Rules
 

@@ -1,5 +1,5 @@
 {
-  "$comment": "Canonical Mora MCP tools (37) and the skill that owns each. reserved = used only by Mora apps; skills tell external agents not to call them. scripts/lint-skills.mjs checks skills against this list. params = input names from the live tools/list schema. Keep in sync with the MCP server's tools/list (npm run check:catalog -- <saved tools/list JSON>). fields = camelCase response fields skills may name (not inputs). bodyFields = PropertyBody / DevelopmentBody keys accepted inside bodyJson (from the core contracts). publicUrl, slug, status and the SEO fields in `fields` are read when the result carries them; skills fall back to plain-language messages when absent.",
+  "$comment": "Canonical Mora MCP tools (40) and the skill that owns each. reserved = used only by Mora apps; skills tell external agents not to call them. scripts/lint-skills.mjs checks skills against this list. params = input names from the live tools/list schema. Keep in sync with the MCP server's tools/list (npm run check:catalog -- <saved tools/list JSON>). fields = camelCase response fields skills may name (not inputs). bodyFields = PropertyBody / DevelopmentBody keys accepted inside bodyJson (from the core contracts). publicUrl, slug, status and the SEO fields in `fields` are read when the result carries them; skills fall back to plain-language messages when absent.",
   "fields": [
     "approvalToken",
     "availableUnits",
@@ -290,6 +290,33 @@
         "idempotencyKey",
         "imageUrl",
         "propertyId"
+      ]
+    },
+    "mora.core.property_photo_upload": {
+      "owner": "properties",
+      "kind": "write",
+      "params": [
+        "base64",
+        "idempotencyKey",
+        "mimeType",
+        "propertyId"
+      ]
+    },
+    "mora.core.property_photo_remove": {
+      "owner": "properties",
+      "kind": "write",
+      "params": [
+        "expectedPosition",
+        "idempotencyKey",
+        "photoId",
+        "propertyId"
+      ]
+    },
+    "mora.core.address_lookup": {
+      "owner": "properties",
+      "kind": "read",
+      "params": [
+        "cep"
       ]
     },
     "mora.core.property_photos_list": {
