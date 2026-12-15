@@ -10,14 +10,17 @@ Canonical ids. The live MCP schema is authoritative; when it differs from this f
 | `mora.core.property_get` | `propertyId` → listing summary and `revision` (plus `publicUrl` and SEO texts when the server includes them) |
 | `mora.core.developments_list` | `q`, `shape` (`vertical`, `horizontal`, `planned`), `purpose`, `city`, `sort`, `direction`; returns `priceMin` / `priceMax` |
 | `mora.core.development_get` | `developmentId` → details, `units` (id and title), price range |
+| `mora.core.property_photos_list` | `propertyId` → photos in site order: id, position (1 = cover), whether it is the cover, room label (Fachada, Sala, Cozinha, Varanda, Quarto, Banheiro, Planta, Outro), url. No size or dimensions (Mora resizes to 2048 px on the longest side). |
+| `mora.core.property_amenities_catalog` | No params → categories, items (id, Portuguese label, category, scope `unit`, `common`, or `both`), and the limits (40 each). |
 
 ## Write
 
 | Tool | Use | Notes |
 | --- | --- | --- |
 | `mora.core.property_update` | Every change to an existing listing | `propertyId`, `expectedRevision`, `idempotencyKey`; quick fields `title`, `description`, `notes`, `situation`, `available`, `price`, `rentalPrice`, `promotional`, `promo`; anything else in a partial `bodyJson`. Omitted fields are kept. Stale revision → `property_revision_conflict`, nothing saved. |
-| `mora.core.property_photo_from_url` | Add a photo | `propertyId`, `imageUrl` (public https; JPEG/PNG/WebP ≤10 MiB). Watermark applied by Mora. |
+| `mora.core.property_photo_from_url` | Add a photo | `propertyId`, `imageUrl` (public https; JPEG/PNG/WebP ≤10 MiB). Watermark applied by Mora. Photos keep the order they are added; the first one is the cover. |
+| `mora.core.property_photos_reorder` | Change photo order or cover | `propertyId`, `photoIds` (**every** current photo, each once; the first is the cover), `idempotencyKey`. Read `property_photos_list` first. A list that misses, adds, or repeats a photo fails and changes nothing. Returns the new order. |
 | `mora.core.property_enrich_places` | Nearby places | `propertyId`. Standalone listings only; units inherit from the development. Soft-fails with `places_not_configured` / `places_unavailable`. |
-| `mora.core.property_import_approve` | Step 1 of a new listing | `bodyJson`, `sourceUrl` or `externalRef` → `approvalToken` (60 min). No idempotency key. |
+| `mora.core.property_import_approve` | Step 1 of a new listing | `bodyJson`, `sourceUrl` and/or `externalRef` (≤128; when both, `externalRef` is the identity) → `approvalToken` (60 min). No idempotency key. Already imported → `property_import_exists` with the existing listing. |
 | `mora.core.property_upsert` | Step 2 of a new listing | `bodyJson` identical to the approved one, `approvalToken`, `sourceUrl`/`externalRef`, `idempotencyKey`. **Do not pass `propertyId`**: the update path replaces the whole listing. |
 | `mora.core.development_upsert` | New development | `bodyJson` without `developmentId`. **Do not pass `developmentId`**: it replaces the whole record and erases fields the summary does not show. |

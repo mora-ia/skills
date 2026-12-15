@@ -2,6 +2,19 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.10.0] - 2026-12-14
+
+### Added
+
+- `properties` minor (2.2.0): new `references/organize-input.md` for new listings sent all at once (loose text, photos, PDF) or as a link (DWV, portals, developer sites). The agent reads everything first, organizes a listing sheet (informado / conflito / faltando) and asks once for what is missing; splits and standardizes the address and never invents a ZIP code; chooses photos (leaves out blurred, duplicate, watermarked, or third-party images), orders them with a cover, and adds them after creating; rewrites texts without other people's contacts; runs a quality check before the final review. DWV links that need a login → asks for the PDF, text, or photo links. `new-listing.md`, `SKILL.md`, and a worked example point to it. Also: private data (owner, keys, password, commission) only in internal notes; photos judged only when visible, best 15–25 proposed; each unit from a shared link gets its own reference; units of one development get distinct texts. Confirmed with the core API: imports are identified by reference, or by link when there is none; both can be sent (reference wins), and a repeat returns `property_import_exists` without overwriting, which the skill now handles by offering to update the existing listing. The first photo added is the cover. Amenities are sent by their Portuguese name, and every stated amenity is registered (up to 40, Mora's limit, instead of 8). Agencies that use DWV are pointed to the DWV integration in the Mora app. New regression test.
+
+### Changed
+
+- `mora-core` minor (1.10.0): new **Conversation flow with the user** in the voice reference, shared by every skill: work first and ask last, all questions in one numbered message (at most 5, blocking first, with suggested answers), short answers accepted, phone-friendly messages, one-word confirmation, one heads-up on long tasks, finish with the result and at most 2 next steps.
+- Every skill minor (`leads`, `meta`, `profile`, `reports`, `site`, `visits`; `properties` in 2.2.0): the essentials of the conversation flow in its own **Talking to the user**, since some hosts load one skill alone.
+- `properties`: three new Mora tools from the core API (0.55.0): `property_photos_list` (photos in site order, cover first, room label), `property_photos_reorder` (complete new order, first = cover, idempotent), and `property_amenities_catalog` (accepted items with scope and limits). The skill checks the photo order after adding photos and changes the cover on request; amenities are split into items of the unit and amenities of the condominium (up to 40 each); if a tool is not available yet, the skill works without it and never claims a step it did not do. `mora-core` minor (1.11.0): permission table lists the new tools. Catalog: 37 tools.
+- `properties`: **Conversation rhythm** for listings sent all at once: two rounds from the material to the published listing (organized summary with photo plan and questions, then a compact final review), draft when the user stops halfway, shared data settled once for several units. Worked example extended to the final review and the closing message.
+
 ## [3.9.0] - 2026-12-10
 
 ### Changed

@@ -135,8 +135,8 @@ Confirmation format (one line, in the user's language):
 | `ai.use` | usar a Mora com assistentes de IA | Required for every MCP call; `profile_get`, `quota_get`, `plugins_list`, `mcps_list` |
 | `leads.view` | ver leads e visitas | `leads_list`, `leads_summary`, `lead_get`, `pipelines_list`, `visits_list` |
 | `leads.manage` | editar leads e agendar visitas | `lead_create`, `lead_update`, `attendance_create`, `visit_create`, `visit_update` |
-| `properties.view` | ver imóveis | `properties_list`, `property_get`, `developments_list`, `development_get` |
-| `properties.manage` | cadastrar e editar imóveis | `property_update`, `property_photo_from_url`, `property_enrich_places`, `property_import_approve`, `property_upsert`, `development_upsert` |
+| `properties.view` | ver imóveis | `properties_list`, `property_get`, `developments_list`, `development_get`, `property_photos_list`, `property_amenities_catalog` |
+| `properties.manage` | cadastrar e editar imóveis | `property_update`, `property_photo_from_url`, `property_photos_reorder`, `property_enrich_places`, `property_import_approve`, `property_upsert`, `development_upsert` |
 | `agency.view` / `agency.manage` | ver / criar campanhas de anúncios | `meta_campaigns_list` / `meta_campaign_create` |
 | `home.view` | ver relatórios | `reports_get` |
 | `sites.view` / `sites.manage` | ver / editar o site | `site_get` / `site_text_update` |
