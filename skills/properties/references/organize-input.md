@@ -40,7 +40,7 @@ Loose messages often carry private data: the owner's name and phone, where the k
 
 - Split it into street, number, complement (apto, bloco, torre, casa), district, city, state, and ZIP code. Never leave the whole address in one field.
 - Write it in full and in normal case: "R." → "Rua", "Av." → "Avenida", "Al." → "Alameda", "Rod." → "Rodovia"; "RUA DAS FLORES" → "Rua das Flores". State as the two-letter code (SP), ZIP code as 8 digits (shown to the user as 01234-567).
-- Check that ZIP code, street, district, and city agree. If they do not, ask; never correct silently, and never invent a ZIP code.
+- Check the ZIP code with `mora.core.address_lookup`. If street, district, or city differ from what the user or source gave, show both and ask; never correct silently. If the ZIP code does not exist, ask the user to check it. A city-wide ZIP code returns no street or district: keep the ones given. Never invent a ZIP code. If the lookup is not available, check that the parts agree and ask when they do not.
 - Ask how the address shows on the site (full, or only street and district), since many agencies hide the number.
 - For a unit, the address belongs to the development. Put only the unit number in the unit (e.g. `101`, `Casa 12`), never the address.
 
@@ -81,11 +81,13 @@ Use only photos the agency may use: its own, or material the developer gives bro
 
 **From a link.** Take the largest version of each image, never the thumbnail (Mora resizes it for the site). A photo can only be added from a public https link to a JPEG, PNG, or WebP image of up to 10 MiB.
 
-**Sent in the chat.** Files sent in the conversation cannot be added from here, since photos are added only from a public link. Ask for links to the photos, or tell the user they can upload them on the listing page in the Mora app. Never say they were added.
+**Sent in the chat.** If the host lets you read the file sent in the conversation, add it with `mora.core.property_photo_upload` (one call and one idempotency key per file, JPEG, PNG, or WebP up to 10 MiB). If it does not, ask for links to the photos or tell the user they can upload them on the listing page in the Mora app. Never say a photo was added unless the tool confirmed it.
 
 **Renders.** For listings on plan or under construction, say in the description that the images are illustrative ("Imagens meramente ilustrativas").
 
 Show the planned order as a numbered list ("1. Sala com varanda (capa)", "2. Cozinha", …) with the left-out photos below it, and include it in the final review. After creating the listing, add the photos in that order, cover first, then read the listing's photos (`mora.core.property_photos_list`) and check the order. If it differs, or the user later asks for another cover ("a capa é a 3"), reorder with `mora.core.property_photos_reorder`, sending every photo once with the cover first. Report any photo that was not saved.
+
+**Removing a photo.** Only when the user asks. Read the photos, name the one to remove by its room and position ("a 5ª foto, do banheiro"), and get an explicit yes. Remove it with the position you read; if the photos changed in the meantime, nothing is removed: read again, show, and confirm again. Removing the cover makes the next photo the cover; say so.
 
 ## 6. Texts: write, never copy
 

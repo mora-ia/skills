@@ -2,6 +2,12 @@
 
 All notable changes to the Mora skills. Versions follow [semver](https://semver.org): the package version covers the whole set; each skill also carries its own `metadata.version`. `npm run check:versions` enforces the bumps.
 
+## [3.11.0] - 2026-12-15
+
+### Added
+
+- `properties` minor (2.3.0): three more tools from the core API (0.56.0): `property_photo_upload` (a file sent in the conversation, one key per file), `property_photo_remove` (the only removal allowed; always confirmed, protected by the position read before), and `address_lookup` (ZIP code check before registering). Removing a photo is a critical change. `mora-core` minor (1.12.0): permissions and the new error codes (`property_import_exists`, photo, watermark, and ZIP code errors). Catalog: 40 tools.
+
 ## [3.10.0] - 2026-12-14
 
 ### Added

@@ -157,13 +157,13 @@ test("loose information, photos, and links are organized before the listing is c
   assert.match(doc, /never register all of them/);
   // address split, standardized, never invented
   assert.match(section(doc, "3. Address"), /Split it into street, number, complement/);
-  assert.match(section(doc, "3. Address"), /never invent a ZIP code/);
+  assert.match(section(doc, "3. Address"), /Never invent a ZIP code/);
   // photos: chosen, ordered with a cover, honest about what was not saved
   const photos = section(doc, "5. Photos");
   assert.match(photos, /The first photo is the cover/);
   assert.match(photos, /another agency's logo, watermark/);
   assert.match(photos, /largest version/);
-  assert.match(photos, /Never say they were added/);
+  assert.match(photos, /Never say a photo was added unless the tool confirmed it/);
   assert.match(photos, /Judge only what you can actually see/);
   // texts rewritten, no third-party contacts
   assert.match(section(doc, "6. Texts: write, never copy"), /Never copy the source's description/);
@@ -194,4 +194,16 @@ test("photo order and cover use the photo tools, with a full list and a fallback
   const fields = await read("references/fields.md");
   assert.match(fields, /`featureTags` \| Itens do imóvel/);
   assert.match(fields, /`amenities` \| Comodidades do condomínio/);
+});
+
+test("photo removal is confirmed and position-checked; files and ZIP codes use the new tools", async () => {
+  assert.match(section(body, "Critical changes (always confirm explicitly)"), /removing a photo/);
+  const tools = await read("references/tools.md");
+  assert.match(tools, /`mora\.core\.property_photo_remove`[^\n]*`expectedPosition`/);
+  assert.match(tools, /The only removal allowed/);
+  const doc = await read("references/organize-input.md");
+  assert.match(doc, /`mora\.core\.property_photo_upload` \(one call and one idempotency key per file/);
+  assert.match(doc, /Never say a photo was added unless the tool confirmed it/);
+  assert.match(doc, /Check the ZIP code with `mora\.core\.address_lookup`/);
+  assert.match(doc, /\*\*Removing a photo\.\*\* Only when the user asks/);
 });

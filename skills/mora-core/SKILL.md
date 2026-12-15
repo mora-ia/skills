@@ -13,7 +13,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: platform
-  version: "1.11.0"
+  version: "1.12.0"
 ---
 
 # Mora core

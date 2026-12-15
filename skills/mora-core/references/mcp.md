@@ -124,6 +124,13 @@ Confirmation format (one line, in the user's language):
 | `property_revision_conflict` | The listing changed since you read it. Re-read with `property_get`, show the difference, confirm again. |
 | `page_revision_conflict` | The site page changed since you read it. Re-read with `site_get`, show the difference, confirm again. |
 | `places_not_configured` / `places_unavailable` | Soft-fail: nearby places were not updated. Report as not done. |
+| `property_import_exists` | That listing was already imported (same reference or link); nothing was created or overwritten. Its id is in the error details. Offer `property_update` instead. |
+| `photo_position_changed` | The photos changed since you read them; nothing was removed. Re-read `property_photos_list`, show the user, confirm again. |
+| `photo_not_found` | The photo is no longer on the listing. Re-read the photos and tell the user. |
+| `photo_busy` / `postal_code_unavailable` | Temporary. Retry once after a moment; if it fails again, report as not done. |
+| `images_not_configured` | Photos cannot be saved for this agency right now. Report as not done; Mora support can check. |
+| `validation_failed` on `watermark` | The agency has no watermark set, so photos cannot be saved. An admin sets it in the Mora app. |
+| `postal_code_not_found` | The ZIP code does not exist. Ask the user to check it; never guess another. |
 | HTTP 429 | Rate limit. Wait, retry once. |
 | Insufficient credits | Tell the user to buy credits in the webapp. Do not retry. |
 | Unexpected / 5xx | Report the failure plainly; retry at most once with the same idempotency key. |
@@ -135,8 +142,8 @@ Confirmation format (one line, in the user's language):
 | `ai.use` | usar a Mora com assistentes de IA | Required for every MCP call; `profile_get`, `quota_get`, `plugins_list`, `mcps_list` |
 | `leads.view` | ver leads e visitas | `leads_list`, `leads_summary`, `lead_get`, `pipelines_list`, `visits_list` |
 | `leads.manage` | editar leads e agendar visitas | `lead_create`, `lead_update`, `attendance_create`, `visit_create`, `visit_update` |
-| `properties.view` | ver imóveis | `properties_list`, `property_get`, `developments_list`, `development_get`, `property_photos_list`, `property_amenities_catalog` |
-| `properties.manage` | cadastrar e editar imóveis | `property_update`, `property_photo_from_url`, `property_photos_reorder`, `property_enrich_places`, `property_import_approve`, `property_upsert`, `development_upsert` |
+| `properties.view` | ver imóveis | `properties_list`, `property_get`, `developments_list`, `development_get`, `property_photos_list`, `property_amenities_catalog`, `address_lookup` |
+| `properties.manage` | cadastrar e editar imóveis | `property_update`, `property_photo_from_url`, `property_photo_upload`, `property_photo_remove`, `property_photos_reorder`, `property_enrich_places`, `property_import_approve`, `property_upsert`, `development_upsert` |
 | `agency.view` / `agency.manage` | ver / criar campanhas de anúncios | `meta_campaigns_list` / `meta_campaign_create` |
 | `home.view` | ver relatórios | `reports_get` |
 | `sites.view` / `sites.manage` | ver / editar o site | `site_get` / `site_text_update` |

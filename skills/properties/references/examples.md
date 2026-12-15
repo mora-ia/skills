@@ -117,6 +117,18 @@ On yes: `mora.core.property_update` with `bodyJson` `{"status": "sold"}` and `ex
 3. On yes: `mora.core.property_photos_reorder` with all 9 photo ids, the balcony first, and a new `idempotencyKey`.
 4. Reply: "Pronto! A capa agora é a foto da varanda: (link do anúncio)".
 
+## Remove a photo
+
+**User:** Tira a foto do banheiro da casa da Rua das Flores.
+
+1. `mora.core.property_photos_list` → 14 photos; one labeled Banheiro, at position 9.
+2. Confirm:
+
+> Vou remover a 9ª foto da casa da Rua das Flores, a do banheiro. As outras continuam na mesma ordem. Confirma?
+
+3. On yes: `mora.core.property_photo_remove` with that photo, `expectedPosition: 9`, and a new `idempotencyKey`. On `photo_position_changed`, re-read and ask again.
+4. Reply: "Pronto, removi a foto do banheiro. O anúncio agora tem 13 fotos."
+
 ## Photo soft-fail
 
 `mora.core.property_photo_from_url` fails → "Não consegui salvar a foto agora. Quer que eu tente de novo?" Never say it was added.
