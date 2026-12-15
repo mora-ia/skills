@@ -13,7 +13,7 @@ compatibility: Requires Mora MCP (OAuth) at https://api.mora.mobi/v1/mcp over HT
 metadata:
   author: mora-ia
   pack: platform
-  version: "1.9.0"
+  version: "1.11.0"
 ---
 
 # Mora core
@@ -70,7 +70,7 @@ Codes and the permission table: [references/mcp.md](references/mcp.md).
 
 Reply in the user's language (usually Brazilian Portuguese). Drafts meant for clients follow [references/voice.md](references/voice.md).
 
-Every reply to the user is in plain language (see the rule at the top). Table of translations: [references/voice.md](references/voice.md).
+Every reply to the user is in plain language (see the rule at the top). Table of translations: [references/voice.md](references/voice.md). How to run the conversation (questions, confirmations, phone-friendly replies): **Conversation flow with the user** in the same file.
 
 ## 7. Security
 

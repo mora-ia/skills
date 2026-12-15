@@ -60,7 +60,7 @@ On yes: `mora.core.property_update` with `bodyJson` `{"status": "sold"}` and `ex
 
 ## New listing from loose information or a DWV link
 
-**User:** Cadastra esse: https://app.dwv.com.br/… — unidade 804, 3 dorms sendo 1 suíte, 2 vagas, 98m², R$ 1,15 mi. Fotos no link.
+**User:** Cadastra esse: (link da DWV) — unidade 804, 3 dorms sendo 1 suíte, 2 vagas, 98m², R$ 1,15 mi. Fotos no link.
 
 1. Open the link; it needs a login, so ask for the material:
 
@@ -84,7 +84,38 @@ On yes: `mora.core.property_update` with `bodyJson` `{"status": "sold"}` and `ex
 > 4. A tabela de preços é de outubro. O preço continua valendo?
 > 5. No site, o endereço aparece completo ou só rua e bairro?
 
-4. Write new texts (no copy of the book, no contacts of others), run the quality check, show the final review, create, add the photos in order, and reply with the link.
+4. User answers "privativa, 2, 650, sim, só rua e bairro". Write new texts (no copy of the book, no contacts of others), run the quality check, and show the compact final review:
+
+> Ficou assim a unidade 804 do Residencial Vista Parque:
+>
+> - Apartamento à venda, na planta, 98 m² privativos
+> - 3 quartos (1 suíte), 2 banheiros, 2 vagas
+> - R$ 1.150.000, condomínio previsto de R$ 650
+> - No site: Rua das Palmeiras, Jardim Botânico, Curitiba
+> - Google: Apartamento 3 quartos à venda no Jardim Botânico
+> - 12 fotos, capa com a fachada
+>
+> Descrição: (texto completo)
+>
+> Vai direto para o site. Posso cadastrar o imóvel assim?
+
+5. On "sim": create, add the photos in order, and reply:
+
+> Pronto! A unidade 804 já está no site, com as 12 fotos: (link do anúncio)
+>
+> Quer que eu busque os lugares próximos ou cadastre outra unidade do Vista Parque?
+
+## Change the cover
+
+**User:** Troca a capa do apê da Rua Harmonia pela foto da varanda.
+
+1. `mora.core.property_photos_list` → 9 photos; the current cover is the facade; one photo is labeled Varanda (position 4).
+2. Confirm:
+
+> Vou colocar a foto da varanda como capa do apartamento da Rua Harmonia. A fachada passa a ser a segunda foto e o resto continua na mesma ordem. Pode ser?
+
+3. On yes: `mora.core.property_photos_reorder` with all 9 photo ids, the balcony first, and a new `idempotencyKey`.
+4. Reply: "Pronto! A capa agora é a foto da varanda: (link do anúncio)".
 
 ## Photo soft-fail
 

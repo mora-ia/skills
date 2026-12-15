@@ -59,3 +59,20 @@ test("mora-core explains connecting: no login for the user, setup on a computer,
   assert.match(s, /Add custom MCP server/);
   assert.match(s, /Team and Enterprise/);
 });
+
+test("mora-core sets a phone-friendly conversation flow for every skill", async () => {
+  const voice = await readFile(join(ROOT, "skills/mora-core/references/voice.md"), "utf8");
+  const s = section(voice, "Conversation flow with the user");
+  assert.ok(s, "missing Conversation flow with the user");
+  for (const term of [/Work first, ask last/, /one message/, /At most 5 questions/, /Suggest an answer/, /Accept short answers/, /phone screen/, /Confirm in one word/, /at most 2 concrete next steps/]) {
+    assert.match(s, term);
+  }
+});
+
+for (const n of names.filter((n) => n !== "mora-core")) {
+  test(`${n}: carries the phone-friendly conversation flow`, async () => {
+    const s = section((await load(n)).body, "Talking to the user");
+    assert.match(s, /one numbered message \(at most 5 questions/);
+    assert.match(s, /at most 2 next steps/);
+  });
+}

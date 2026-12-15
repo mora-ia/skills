@@ -58,7 +58,8 @@ All values in whole reais.
 | `finishingStandard` | Padrão de acabamento | basic, standard, high, luxury |
 | `sunPosition` | Sol | morning, afternoon, full (manhã, tarde, o dia todo) |
 | `petFriendly` | Aceita pet | |
-| `amenities` | Comodidades | Up to 8 items from Mora's catalog, no repeats |
+| `featureTags` | Itens do imóvel | What belongs to the unit itself (varanda, ar-condicionado). Up to 40, no repeats, from the catalog items for the unit |
+| `amenities` | Comodidades do condomínio | What the building or condominium offers (piscina, espaço gourmet). Up to 40, no repeats, from the catalog items for the condominium. An item valid for both goes here only |
 | `condominium` | Em condomínio | Yes/no. Not the same as a development |
 
 ## Location
@@ -116,5 +117,6 @@ Not shown on the site. Change only when asked.
 | hidden | fora do site |
 | draft | rascunho |
 | sold / rented | vendido / alugado |
+| already imported | "Esse imóvel já foi cadastrado antes. Quer que eu mostre o cadastro atual e atualize o que for preciso?" |
 | revision conflict | "Alguém alterou este imóvel enquanto eu preparava a mudança. Vou recarregar e te mostrar de novo." |
 | validation error | Explain which information is missing or out of range, using the label |

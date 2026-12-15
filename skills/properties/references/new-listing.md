@@ -1,6 +1,6 @@
 # New listing, step by step
 
-Mora creates a listing from an approved draft: build the draft with the user, confirm it, get an approval token, then create. Collect one block at a time and confirm each block before moving on; never ask for everything at once.
+Mora creates a listing from an approved draft: build the draft with the user, confirm it, get an approval token, then create. When collecting from scratch, go one block at a time and confirm each block before moving on; never ask for everything at once.
 
 If the user already sent the information at once (loose text, photos, a PDF, or a link such as DWV or a portal), do not walk through the steps one by one: organize it first with [organize-input.md](organize-input.md), then ask only for what is missing or conflicting.
 
@@ -26,7 +26,7 @@ Ask only what is missing. After each step, repeat it back in plain words and ask
 | 2. Endereço | Standalone: ZIP code, street, number, district, city, state, how the address shows on the site. Unit: development + unit number only. | Yes |
 | 3. Características | Rooms, suites, bathrooms, parking, total and private area, floor, furnishing, sun, pet | Rooms, bathrooms, area |
 | 4. Valores | Sale price and/or rent, condominium fee, IPTU, other fees, payment conditions, promotion | The price of each chosen purpose |
-| 5. Comodidades | Up to 8 amenities, building or condominium features | No |
+| 5. Comodidades | Items of the unit (varanda, ar-condicionado) and of the condominium (piscina, academia), every one stated, up to 40 each | No |
 | 6. Textos e Google | Title, description, Google title and text, keywords: propose them following [seo.md](seo.md) and let the user edit | Title |
 | 7. Gestão interna | Captor, responsible broker, exclusivity, keys, visit hours, commission, portals | No |
 
@@ -50,9 +50,10 @@ Ask: "Posso cadastrar o imóvel assim?" Only an explicit yes continues.
 ## Create
 
 1. Build the body with the confirmed values. Never include `slug`; Mora generates the link from the title.
-2. `mora.core.property_import_approve` with `bodyJson` and either `sourceUrl` (the link the data came from: portal ad, DWV, developer site) or `externalRef` (the agency's own reference for the listing; if there is none, use a new unique reference such as `manual-` + a UUID). No idempotency key here. The token is valid for 60 minutes.
-3. `mora.core.property_upsert` with the **same** `bodyJson`, the `approvalToken`, the same `sourceUrl` or `externalRef`, and a new `idempotencyKey`. No `propertyId`.
-4. If the token expired or the body differs, repeat step 2 with the confirmed body. Do not change the body without confirming again.
+2. `mora.core.property_import_approve` with `bodyJson` and `sourceUrl` (the link the data came from: portal ad, DWV, developer site), `externalRef` (the agency's own reference, up to 128 characters; if there is none, use a new unique reference such as `manual-` + a UUID), or both. With both, `externalRef` identifies the listing and the link is kept as its source; with only `sourceUrl`, the link identifies it. No idempotency key here. The token is valid for 60 minutes.
+3. `mora.core.property_upsert` with the **same** `bodyJson`, the `approvalToken`, the same `sourceUrl` and/or `externalRef`, and a new `idempotencyKey`. No `propertyId`.
+4. `property_import_exists`: this listing was already imported, and nothing was created or overwritten. Read the existing listing, show it to the user, and offer to update it with `mora.core.property_update` instead. Never create it again under a new reference just to get past this.
+5. If the token expired or the body differs, repeat step 2 with the confirmed body. Do not change the body without confirming again.
 
 ## After creating
 

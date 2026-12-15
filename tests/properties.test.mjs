@@ -164,11 +164,34 @@ test("loose information, photos, and links are organized before the listing is c
   assert.match(photos, /another agency's logo, watermark/);
   assert.match(photos, /largest version/);
   assert.match(photos, /Never say they were added/);
+  assert.match(photos, /Judge only what you can actually see/);
   // texts rewritten, no third-party contacts
   assert.match(section(doc, "6. Texts: write, never copy"), /Never copy the source's description/);
   assert.match(section(doc, "6. Texts: write, never copy"), /phone numbers/);
   assert.match(doc, /## 7\. Quality check/);
+  const rhythm = section(doc, "9. Conversation rhythm");
+  assert.match(rhythm, /two rounds/);
+  assert.match(rhythm, /at most 5/);
+  assert.match(rhythm, /"Posso cadastrar o imóvel assim\?"/);
+  assert.match(rhythm, /Never ask the seven steps one by one/);
+  assert.match(doc, /never in the title, description, or any public text/);
+  assert.match(section(doc, "8. Confirm and create"), /its own unique reference/);
   const nl = await read("references/new-listing.md");
+  assert.match(nl, /`property_import_exists`/);
+  assert.match(nl, /Never create it again under a new reference/);
   assert.match(nl, /organize it first with \[organize-input\.md\]/);
   assert.match(body, /\(references\/organize-input\.md\)/);
+});
+
+test("photo order and cover use the photo tools, with a full list and a fallback", async () => {
+  const tools = await read("references/tools.md");
+  assert.match(tools, /`mora\.core\.property_photos_reorder`[^\n]*\*\*every\*\* current photo/);
+  assert.match(tools, /first is the cover/);
+  const doc = await read("references/organize-input.md");
+  assert.match(doc, /`mora\.core\.property_photos_list`/);
+  assert.match(doc, /sending every photo once with the cover first/);
+  assert.match(section(body, "Rules"), /not available in this connection, do the task without it/);
+  const fields = await read("references/fields.md");
+  assert.match(fields, /`featureTags` \| Itens do imóvel/);
+  assert.match(fields, /`amenities` \| Comodidades do condomínio/);
 });
